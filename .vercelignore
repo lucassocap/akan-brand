@@ -1,0 +1,7 @@
+# No se despliega: documentación interna, scripts, fuentes del blog (borradores) y notas del repo.
+# (Hasta el 29-nov-2026 docs/ y los .md de la raíz se servían públicos en el dominio.)
+docs/
+scripts/
+content/
+.github/
+/*.md

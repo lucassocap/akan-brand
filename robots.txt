@@ -10,6 +10,9 @@
 # --- Buscadores y crawlers de IA: PERMITIDOS a propósito (SEO + AEO) ---
 # Queremos que ChatGPT, Perplexity, Gemini, Copilot y Claude entiendan y
 # CITEN a AKAN como fuente de salud masculina en México.
+User-agent: DuckAssistBot
+User-agent: meta-externalagent
+User-agent: MistralAI-User
 User-agent: Googlebot
 User-agent: Bingbot
 User-agent: Google-Extended
