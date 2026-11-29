@@ -16,11 +16,13 @@ fotos sin rostro identificable (manos, ambiente, encuadre recortado).
 | `cdmx-condesa-skyline.webp` | index · parallax; brand · fotografía | [-RJpWgOOhRM](https://unsplash.com/photos/-RJpWgOOhRM) | María Fuentes ([@mariaferfum](https://unsplash.com/@mariaferfum)) |
 | `caja-kraft-discreta.webp` | index · bento «Caja neutra» | [P-bPTRD54uo](https://unsplash.com/photos/P-bPTRD54uo) | Fiona Murray-deGraaff ([@fionamurrayphoto](https://unsplash.com/@fionamurrayphoto)) |
 | `ritual-manos-crema.webp` | index · bento ritual; brand · fotografía | [dFBhXJHKNeo](https://unsplash.com/photos/dFBhXJHKNeo) | Nataliya Melnychuk ([@natinati](https://unsplash.com/@natinati)) |
-| `medica-estetoscopio.webp` | index · equipo médico (imagen ilustrativa) | [tE7_jvK-_YU](https://unsplash.com/photos/tE7_jvK-_YU) | Alexandr Podvalny ([@freestockpro](https://unsplash.com/@freestockpro)) |
-| `medico-bata.webp` | index · equipo médico (imagen ilustrativa) | [hIgeoQjS_iE](https://unsplash.com/photos/hIgeoQjS_iE) | Online Marketing ([@impulsq](https://unsplash.com/@impulsq)) |
 | `lifestyle-reforma-angel.webp` | brand · fotografía | [877mRDmDGPU](https://unsplash.com/photos/877mRDmDGPU) | Víctor G. G. Quiroga ([@masterquiroga](https://unsplash.com/@masterquiroga)) |
 | `lifestyle-descanso.webp` | brand · fotografía | [7ka5F6D7zRk](https://unsplash.com/photos/7ka5F6D7zRk) | Nahima Aparicio ([@nahimaaparicio](https://unsplash.com/@nahimaaparicio)) |
 | `pareja-lifestyle.webp` | brand · fotografía | [xzfNFb2kCGU](https://unsplash.com/photos/xzfNFb2kCGU) | Alba Rebecca ([@albarebecca](https://unsplash.com/@albarebecca)) |
+
+Sección «Tu equipo médico»: sin fotos de stock de médicos (batas/estetoscopios contradicen el manual
+—«sin batas»— y una cara de stock bajo «Médicos de verdad» sería engañosa). Usa las ilustraciones
+oficiales `assets/illustrations/medicos-cedula.webp` y `medicos-telemedicina.webp` (escudo y telemedicina).
 
 Se conservan los renders de producto con la marca AKAN (frascos, repisa, familia de productos):
 ninguna foto de stock puede mostrar el empaque real.
