@@ -546,6 +546,21 @@ function trackStep(){
   const idx=S.history.length+1;
   if(!quizStarted){quizStarted=true;akanTrack('quiz_start',{step_index:idx});}
   akanTrack('quiz_step',{step_index:idx});
+  saveProgress({step:idx});
+}
+/* ── Avance del quiz en Odoo (contrato v1.9, /akan/api/quiz/progress).
+   Sin datos: solo el paso y la rama. Con contacto y la casilla de datos de
+   salud marcada, Odoo guarda la evaluación como «incompleta» para que el
+   equipo pueda retomarla si la persona no la envía. Nunca bloquea el quiz. ── */
+const QUIZ_SESSION=(()=>{try{let v=sessionStorage.getItem('akan_quiz_session');
+  if(!v){v=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9_-]/g,'');
+    sessionStorage.setItem('akan_quiz_session',v);}return v;}catch(e){return null}})();
+function saveProgress(extra){
+  if(!QUIZ_SESSION||QUIZ_SESSION.length<16)return;
+  try{fetch(API_BASE+'/akan/api/quiz/progress',{method:'POST',keepalive:true,
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({quiz_session:QUIZ_SESSION,brand:'akan',branch:S.branch||'',
+      total:S.branch==='desempeno'?6:9,...extra})}).catch(()=>{});}catch(e){}
 }
 /* items GA4 del plan elegido (cadencia 3m = 3 meses con -15%) */
 function planItems(code,cadence){
@@ -727,6 +742,15 @@ function renderLead(){
     </form>
   </div>`);
   AkanForm.enhance(scr.querySelector('form'));
+  /* guardado parcial: con nombre, correo válido y la casilla marcada */
+  let partialT=null;
+  const partial=()=>{clearTimeout(partialT);partialT=setTimeout(()=>{
+    const f=Object.fromEntries(new FormData(scr.querySelector('form')).entries());
+    if(!f.consent_health||!(f.name||'').trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email||''))return;
+    saveProgress({step:S.history.length+1,consent_health:true,profile:S.answers,attribution:getAttribution(),
+      contact:{name:f.name,email:f.email,phone:f.phone,state:f.state,birthdate:f.birthdate}});
+  },800)};
+  scr.querySelector('form').addEventListener('change',partial);
   scr.querySelector('form').addEventListener('submit',async e=>{
     e.preventDefault();
     const form=e.target;
@@ -751,17 +775,24 @@ function renderLead(){
        Siempre intentamos la llamada real — NO gateamos en un pre-probe de
        salud (que con Odoo frío daba falso-offline). El timeout cubre el peor
        caso y si falla, simplemente seguimos sin lead_id. */
-    try{
-      const r=await fetch(API_BASE+'/akan/api/lead',{method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({branch:S.branch||'pelo',name:f.name,email:f.email,phone:f.phone,
+    clearTimeout(partialT);
+    const leadBody=JSON.stringify({branch:S.branch||'pelo',name:f.name,email:f.email,phone:f.phone,
           state:f.state,birthdate:f.birthdate,profile:S.answers,...(S.attr||{}),
-          /* aditivo: Odoo lo ignora hasta el contrato v1.7 */
           consent_health:true,consent_health_at:S.consentAt,
-          attribution:getAttribution()}),
-        signal:AbortSignal.timeout(12000)});
-      const j=await r.json();if(j.ok){S.leadId=j.lead_id;if(j.profile_token)localStorage.setItem('akan_token',j.profile_token);akanTrack('generate_lead',{lead_source:'quiz'});}
-    }catch(e){}
+          quiz_session:QUIZ_SESSION,attribution:getAttribution()});
+    /* un reintento: con Odoo frío la primera llamada puede expirar */
+    for(let attempt=0;attempt<2&&!S.leadId;attempt++){
+      try{
+        const r=await fetch(API_BASE+'/akan/api/lead',{method:'POST',
+          headers:{'Content-Type':'application/json'},body:leadBody,
+          signal:AbortSignal.timeout(attempt?15000:12000)});
+        const j=await r.json();
+        if(j.ok){S.leadId=j.lead_id;S.accessCode=j.access_code||null;
+          if(j.profile_token)localStorage.setItem('akan_token',j.profile_token);
+          akanTrack('generate_lead',{lead_source:'quiz'});}
+        else break;
+      }catch(e){}
+    }
     /* consulta gateada → confirmación de consulta gratis; evaluación → médico */
     show(S.flags.gated?'checkout':(QUIZ_MODE==='evaluacion'?'result':'match'));
   });
@@ -820,7 +851,8 @@ function renderEvaluacion(){
       <div class="tl-item dim"><b>Te avisamos en Mi AKAN y por WhatsApp</b><span>Si procede, el médico indica tu tratamiento y ahí ves el precio antes de pagar.</span></div>
       <div class="tl-item dim"><b>Pagas y preparamos tu caja</b><span>Caja neutra, sin marca, 24-72 h a tu puerta.</span></div>
     </div>
-    <a class="btn btn-cta" style="margin-top:30px;max-width:380px;margin-left:auto;margin-right:auto" href="perfil.html">Entrar a Mi AKAN →</a>
+    ${S.accessCode?`<p class="q-sub" style="max-width:480px;margin:22px auto 0">Tu código de acceso a Mi AKAN: <b style="letter-spacing:.06em;white-space:nowrap">${S.accessCode}</b>. Guárdalo: si abriste esto desde Instagram, con él vuelves a entrar desde cualquier navegador.</p>`:(S.leadId?`<p class="q-sub" style="max-width:480px;margin:22px auto 0">Te mandamos tu acceso a Mi AKAN por WhatsApp o correo.</p>`:`<p class="q-sub" style="max-width:480px;margin:22px auto 0">No pudimos confirmar el envío. Escríbenos por WhatsApp y lo revisamos contigo.</p>`)}
+    <a class="btn btn-cta" style="margin-top:30px;max-width:380px;margin-left:auto;margin-right:auto" href="perfil.html${S.accessCode?'#c='+S.accessCode.replace(/[^0-9A-Z]/gi,''):''}">Entrar a Mi AKAN →</a>
     <a class="btn btn-ghost" style="margin-top:12px;max-width:380px;margin-left:auto;margin-right:auto" href="https://wa.me/523398001614?text=${waText}">¿Dudas? Escríbenos por WhatsApp</a>
   </div>`);
   setProgress('done');
