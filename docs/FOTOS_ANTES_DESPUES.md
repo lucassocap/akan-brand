@@ -27,3 +27,22 @@ marca AKAN se quedan (ninguna foto de stock puede mostrar el empaque real).
   (454 → 155 KB, 1800 px). El LCP del hero sigue siendo `premium/hero_light_products.jpg` (61 KB, fetchpriority high).
 - Revisado contra reglas de salud: sin pacientes, sin antes/después, sin resultados médicos, sin empaques
   de medicamento; en secciones de condición solo manos/ambiente, sin rostro identificable.
+
+## 2026-11-29 (tarde): personas mexicanas reales
+
+Lucas (dictado): fotos «como las de Cool Credit», de Unsplash, con mexicanos reales: la mayoría güeros y
+algunos de rasgos mestizos. Mismo diseño; solo cambian archivos, `src`/`alt` y créditos.
+Hoja de contacto: `~/Projects/akan-itza-contenido/fotos-2026-11-29/akan-propuesta.jpg`.
+
+| Página · lugar | Antes (mañana) | Después |
+|---|---|---|
+| index · hero, slide 2 | `unsplash/hero-hombre-reforma.webp` (sin rostro completo) | `unsplash/hero-hombre-parque.webp` (Víctor G. G. Quiroga, Roma Norte) |
+| index · hero, slide 3 | `unsplash/hero-manos-pareja.webp` | `unsplash/hero-pareja.webp` (Alan Quirvan) |
+| brand · fotografía · Lifestyle | `unsplash/lifestyle-reforma-angel.webp` | `unsplash/lifestyle-cdmx.webp` (Evan Wise, CDMX) |
+| brand · fotografía · Descanso | `unsplash/lifestyle-descanso.webp` | `unsplash/lifestyle-parque-mty.webp` (Cande Westh, Nuevo León) |
+| brand · fotografía · Pareja | `unsplash/pareja-lifestyle.webp` | `unsplash/pareja-calle.webp` (Alan Quirvan) |
+
+Sin cambio, a propósito: Desempeño (tarjeta, sección y tienda) y la tarjeta de Caída de cabello siguen sin
+rostro (regla de salud); la caja kraft, el ritual de manos y el skyline de la Condesa no llevan personas.
+Alternativas que no se usaron (en la hoja): `iSzbNH1HRms` (carlos aranda, Condesa) y `ndue2VxynZQ`
+(Salvador Escalante, Monterrey).
