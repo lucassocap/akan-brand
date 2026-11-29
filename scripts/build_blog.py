@@ -32,7 +32,7 @@ PENDIENTE = '[pendiente médica]'
 RX_PROHIBIDOS = ['finasterid', 'minoxidil', 'dutasterid', 'sildenafil', 'tadalafil', 'vardenafil',
                  'metformin', 'espironolact', 'anticonceptiv', 'clomifen', 'letrozol', 'viagra', 'cialis',
                  'propecia', 'rogaine', 'regaine']
-PROMESAS = [r'\bcura\b', r'\bcurar\b', r'garantiza', r'100 ?%', r'resultados? (seguros|garantizad)',
+PROMESAS = [r'(?<!no tiene )\bcura\b', r'\bcurar\b', r'garantiza', r'100 ?%', r'resultados? (seguros|garantizad)',
             r'antes y despu[eé]s', r'milagro']
 
 
