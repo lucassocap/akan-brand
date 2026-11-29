@@ -50,3 +50,30 @@ Pendiente de aprobación de Lucas. Líneas según el estado final de la rama.
 | archivo:línea | antes | después | motivo |
 |---|---|---|---|
 | offline.html (nuevo) | (no existía) | «Sin conexión» · «Parece que no tienes internet en este momento. Revisa tu conexión e inténtalo de nuevo.» · botón «Reintentar» · «¿Necesitas ayuda? Escríbenos por WhatsApp» | Página que muestra la PWA sin red (solo la ve quien pierde conexión) |
+
+## CR 2026-11-18 · Fase 0 — rama `fix/cr-f0-sin-medicamentos`
+
+Decisiones de Lucas (18-nov): minoxidil 5 % y shampoo de ketoconazol 2 % son
+medicamentos → **restringidos** (sin nombre, precio ni compra abierta); el
+suplemento capilar sigue público; el pago va **después** de la aprobación
+médica. Pendiente de aprobación de textos por Lucas.
+
+| archivo:línea | antes | después | motivo |
+|---|---|---|---|
+| index.html:826-828 | Menú Tienda: Shampoo Ketoconazol $349 · Suplemento Capilar $399 · Minoxidil 5% $449 | Suplemento Capilar $399 · «Tratamientos tópicos que indica tu médico — Con receta» | CR-03: medicamentos no se anuncian (LGS 310, RLGSMP 79 IV) |
+| index.html:1099 | Callout «Minoxidil 5% — Cuidado diario sin receta» | «Tópicos con receta — Solo si tu médico los indica» | CR-03 |
+| index.html:1114 | «Minoxidil tópico — cuidado diario. Solución tópica al 5%, sin receta…» | «Tratamientos tópicos — los indica tu médico. Si procede, tu médico indica un tratamiento tópico…» | CR-03 |
+| index.html:1169-1174 | Tarjeta «Cuidado diario sin receta» desde $349 con Shampoo $349 / Suplemento $399 / Minoxidil $449 | $399: Suplemento Capilar (Biotina + Zinc) · $399 / Consulta médica sin costo / Envío gratis | CR-03 |
+| carrito.html:260 | «El cuidado diario AKAN —shampoo, suplemento, minoxidil— llega…» | «El cuidado diario AKAN —tu suplemento capilar— llega…» | CR-03 |
+| llms.txt:8 · llms-full.txt:29-31 | Lista de 3 productos sin receta con precios | Solo el suplemento ($399) + leyenda «este producto no es un medicamento»; tópicos y orales «los indica el médico tras la evaluación» | CR-03 (criterio: `grep -ci minoxidil` = 0) |
+| faq.html:177/319 (¿Cuánto cuesta?) | 3 productos con precio | Suplemento $399; «La consulta médica no tiene costo. El precio de los tratamientos que indica tu médico lo ves siempre antes de pagar.» Tabla solo con el suplemento | CR-03 |
+| faq.html:233/367 (¿Necesito receta?) | «…(shampoo, suplemento capilar y minoxidil tópico) se compran directo…» | «El suplemento capilar se compra directo en la tienda. Los medicamentos (tópicos u orales) solo se envían si un médico…» | CR-03 |
+| tienda.html (grid Cuidado diario) | Minoxidil y Shampoo con foto, nombre, precio y «Agregar al carrito» | Tarjetas en gris con candado: «Con receta médica» · «Tratamiento tópico con receta» · «Se habilita después de tu consulta médica. Tu médico lo indica solo si procede y entonces ves su precio.» · CTA «Hacer mi consulta →» · «Medicamento · No se vende sin valoración médica» | CR-02 |
+| tienda.html (suplemento) | (sin leyenda) | Línea «Suplemento alimenticio · Este producto no es un medicamento» en la tarjeta | LGS 216 / RLGSMP 28 |
+| tienda.html JSON-LD | Product/Offer de Minoxidil y Shampoo | Solo el suplemento | CR-03/08 (sin rich results de medicamentos) |
+| quiz.html resultado | «{nombre}, estás pre-aprobado.» + 2 planes por nombre y precio + «Pagas hoy…» + banda «87 % / 8 de 10» | «{nombre}, tu evaluación está con el médico.» · «Te respondemos en menos de 24 horas en Mi AKAN y por WhatsApp. Si el médico indica un tratamiento, lo ves ahí con su precio completo y pagas solo entonces. La consulta no tiene costo.» · timeline · CTA «Entrar a Mi AKAN» + WhatsApp | CR-04, decisión A |
+| quiz.html PLANS (modo `cobro_primero`, apagado) | «Plan Esencial — Finasteride 1mg», «Plan Completo — Finasteride + Minoxidil», «Plan Momento — Sildenafil»… | «Opción 1 / Opción 2 según indique tu médico»; ítems «Tratamiento oral diario indicado por tu médico», «Tratamiento tópico indicado por tu médico» | CR-04 (sin molécula ni nombre comercial) |
+| quiz.html loader | «Armando tu tratamiento.» / «¡Listo! Abriendo tu plan…» | «Preparando tu evaluación.» / «¡Listo! Abriendo tu resultado…» | CR-04 |
+| quiz.html checkout/confirmación | «Pagas hoy. Si el médico no aprueba, te devolvemos todo» · «Pagado · tu médico revisa hoy» · «Aprobado → preparamos tu caja» | «El médico revisa tu caso antes de confirmar; si no procede, reembolso total.» · «Recibido · tu médico revisa hoy» · «Si el médico lo indica → preparamos tu caja» | CR-04: no sugerir decisión médica previa |
+| quiz.html gate nitratos | «Combinar sildenafil o tadalafil con nitratos…» | «Combinar este tipo de tratamiento con nitratos…» | CR-03: cero moléculas en páginas públicas |
+| quiz.html PLANS OTC | Shampoo Ketoconazol $349, Minoxidil $449 (compra directa `?plan=`) | Eliminados; `?plan=` solo abre checkout para suplemento o consulta | CR-02 |

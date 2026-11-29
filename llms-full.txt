@@ -24,11 +24,11 @@ Los productos de cuidado diario sin receta no requieren evaluación: se compran 
 
 ## Precios
 
-Productos de cuidado diario sin receta (precio fijo, IVA incluido, envío gratis):
+Producto de cuidado diario sin receta (precio fijo, IVA incluido, envío gratis):
 
-- Shampoo Ketoconazol 2%, 200 ml: $349 MXN.
-- Suplemento Capilar (Biotina + Zinc), 60 cápsulas (1 mes): $399 MXN.
-- Minoxidil Tópico 5%, 60 ml (1 mes): $449 MXN.
+- Suplemento Capilar (Biotina + Zinc), 60 cápsulas (1 mes): $399 MXN. Suplemento alimenticio; este producto no es un medicamento.
+
+Los tratamientos tópicos y orales son medicamentos: solo los indica el médico tras la evaluación y no se anuncian por nombre ni precio en el sitio.
 
 Tratamientos con receta: el precio se muestra siempre antes de que el paciente confirme su orden. Solo se envían con receta emitida por un médico con cédula.
 

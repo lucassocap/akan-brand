@@ -15,25 +15,33 @@
   /* catálogo OTC base (fallback si la API aún no enriquece imagen/desc).
      code → ficha mínima que el carrito necesita para pintar la línea. */
   var OTC_FALLBACK = {
-    'AKAN-SHAMPOO': { code: 'AKAN-SHAMPOO', name: 'Shampoo Ketoconazol 2%', price: 349,
-      image_url: 'assets/photography/product/akan_bathroom_shelf.jpg',
-      description: 'Limpia el exceso de DHT del cuero cabelludo y controla la caspa.', is_rx: false, category: 'Cuidado Diario' },
     'AKAN-SUPL': { code: 'AKAN-SUPL', name: 'Suplemento Capilar', price: 399,
       image_url: 'assets/photography/product/akan_product_family.jpg',
-      description: 'Biotina + Zinc. El pelo nuevo nace más grueso y fuerte.', is_rx: false, category: 'Cuidado Diario' },
-    'AKAN-MINOX': { code: 'AKAN-MINOX', name: 'Minoxidil Tópico 5%', price: 449,
-      image_url: 'assets/premium/hero_light_products.jpg',
-      description: 'Reactiva el folículo y la circulación. Aplicación diaria.', is_rx: false, category: 'Cuidado Diario' }
+      description: 'Biotina + Zinc. Suplemento alimenticio; este producto no es un medicamento.', is_rx: false, category: 'Cuidado Diario' }
   };
+  /* CR-02 (18-nov): medicamentos restringidos. No entran al carrito OTC ni
+     con un data-code manipulado: solo se compran tras la consulta médica
+     (y /checkout de Odoo los rechaza sin receta, CR-07). */
+  var RESTRICTED = {
+    'AKAN-MINOX': 1, 'AKAN-SHAMPOO': 1, 'AKAN-DUTA': 1,
+    'AKAN-ESENCIAL': 1, 'AKAN-COMPLETO': 1, 'AKAN-KIT': 1,
+    'AKAN-SILD': 1, 'AKAN-TADA': 1, 'AKAN-KITCONF': 1
+  };
+  function isRestricted(item) {
+    if (!item) return false;
+    var code = String(item.code || '').toUpperCase();
+    return !!(RESTRICTED[code] || item.is_rx === true || item.visibility === 'restringido' || item.purchasable === false);
+  }
 
   function read() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || '[]');
       if (!Array.isArray(v)) return [];
       /* purga defensiva: productos Itzá (marca hermana, mismo Odoo) que se
-         hayan colado al carrito durante la ventana sin filtro de marca */
+         hayan colado al carrito durante la ventana sin filtro de marca, y
+         medicamentos restringidos guardados antes del CR-02 */
       return v.filter(function (it) {
-        return !String((it && it.code) || '').toUpperCase().startsWith('ITZA-');
+        return !String((it && it.code) || '').toUpperCase().startsWith('ITZA-') && !isRestricted(it);
       });
     }
     catch (e) { return []; }
@@ -52,7 +60,11 @@
   /* agrega N de un producto. item = {code,name,price,image_url,description,...} */
   function add(item, qty) {
     qty = qty || 1;
-    if (!item || !item.code) return;
+    if (!item || !item.code) return false;
+    if (isRestricted(item)) {
+      try { console.warn('AKAN: producto restringido, solo con consulta médica:', item.code); } catch (e) {}
+      return false;
+    }
     var items = read();
     var found = items.find(function (l) { return l.code === item.code; });
     if (found) { found.qty += qty; }
@@ -68,6 +80,7 @@
       });
     }
     write(items);
+    return true;
   }
   function setQty(code, qty) {
     var items = read();
@@ -110,7 +123,7 @@
 
   w.AkanCart = {
     API_BASE: API_BASE,
-    OTC_FALLBACK: OTC_FALLBACK,
+    OTC_FALLBACK: OTC_FALLBACK, RESTRICTED: RESTRICTED, isRestricted: isRestricted,
     read: read, add: add, setQty: setQty, remove: remove, clear: clear,
     count: count, total: total, checkoutItems: checkoutItems,
     mountBadge: mountBadge, emit: emit

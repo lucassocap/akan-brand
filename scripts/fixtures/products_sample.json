@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "products": [
+    {"code": "AKAN-ESENCIAL", "name": "Plan Esencial — Finasteride 1mg", "price": 549.0, "image_url": "https://odoo/web/image/product.product/1/image_512", "description": "Finasteride 1 mg oral diario.", "in_stock": true, "slug": "akan-esencial-finasteride-1mg", "is_rx": true, "shop_url": "https://odoo/shop/akan-esencial-finasteride-1mg", "category": "Cabello"},
+    {"code": "AKAN-TADA", "name": "Plan Diario — Tadalafil 5mg", "price": 649.0, "image_url": "", "description": "", "in_stock": true, "slug": "", "is_rx": true, "shop_url": "", "category": "Desempeño"},
+    {"code": "AKAN-MINOX", "name": "Minoxidil Tópico 5%", "price": 449.0, "image_url": "https://odoo/web/image/product.product/3/image_512", "description": "Solución tópica al 5%.", "in_stock": true, "slug": "akan-minox", "is_rx": false, "shop_url": "", "category": "Productos Capilares"},
+    {"code": "AKAN-SHAMPOO", "name": "Shampoo Ketoconazol 2%", "price": 349.0, "image_url": "", "description": "Ketoconazol al 2%.", "in_stock": true, "slug": "", "is_rx": false, "shop_url": "", "category": "Productos Capilares"},
+    {"code": "AKAN-SUPL", "name": "Suplemento Capilar (Biotina + Zinc)", "price": 399.0, "image_url": "https://soyakan.com/assets/photography/product/akan_p_supl.jpg", "description": "Biotina, zinc y vitaminas. 60 cápsulas. Este producto no es un medicamento.", "in_stock": true, "slug": "akan-supl", "is_rx": false, "shop_url": "", "category": "Productos Capilares"},
+    {"code": "AKAN-DUTA", "name": "Tier Fuerte — Dutasterida 0.5mg", "price": 749.0, "image_url": "", "description": "", "in_stock": true, "slug": "", "is_rx": false, "shop_url": "", "category": "Cabello"},
+    {"code": "AKAN-NUEVO", "name": "Producto nuevo v1.8 restringido", "price": 500.0, "image_url": "", "description": "", "in_stock": true, "slug": "", "is_rx": false, "visibility": "restringido", "label": "Tratamiento con receta · cabello", "purchasable": false, "shop_url": "", "category": "Cabello"},
+    {"code": "ITZA-INOSITOL", "name": "Inositol Femme 40:1", "price": 890.0, "image_url": "", "description": "Suplemento alimenticio.", "in_stock": true, "slug": "", "is_rx": false, "visibility": "publico", "shop_url": "", "category": "Suplementos Itzá"}
+  ]
+}

@@ -165,23 +165,30 @@
   }
 
   /* ── 5. Items (regla 2: Rx genérico hacia Meta/Ads) ── */
-  var RX_CODES = ['AKAN-ESENCIAL', 'AKAN-COMPLETO', 'AKAN-KIT', 'AKAN-SILD', 'AKAN-TADA', 'AKAN-KITCONF', 'AKAN-CONSULTA'];
-  var OTC_CODES = ['AKAN-SHAMPOO', 'AKAN-SUPL', 'AKAN-MINOX'];
+  /* CR-08 (18-nov): todo medicamento es «restringido» para la medición —
+     con receta y también los de libre venta (tópicos capilares). Ninguno
+     viaja a GA4/Meta con nombre ni molécula: item_name genérico. */
+  var RX_CODES = ['AKAN-ESENCIAL', 'AKAN-COMPLETO', 'AKAN-KIT', 'AKAN-SILD', 'AKAN-TADA', 'AKAN-KITCONF', 'AKAN-CONSULTA',
+    'AKAN-DUTA', 'AKAN-MINOX', 'AKAN-SHAMPOO'];
+  var OTC_CODES = ['AKAN-SUPL'];
+  var GENERIC_NAME = 'Tratamiento AKAN';
   /* desconocido ⇒ se trata como Rx (privacidad por defecto) */
   function isRx(it) {
     if (!it) return true;
-    if (it.is_rx === true) return true;
-    if (it.is_rx === false) return false;
     var code = String(it.item_id || it.code || '').toUpperCase();
     if (RX_CODES.indexOf(code) !== -1) return true;
+    if (it.visibility === 'restringido' || it.purchasable === false) return true;
+    if (it.is_rx === true) return true;
+    if (it.is_rx === false) return false;
     return OTC_CODES.indexOf(code) === -1;
   }
   /* item GA4 desde un producto AKAN {code,name,price,qty,category,is_rx} */
   function item(p, extra) {
     p = p || {};
+    var restricted = isRx(p);
     var it = {
       item_id: String(p.code || p.item_id || ''),
-      item_name: String(p.name || p.item_name || p.code || ''),
+      item_name: restricted ? GENERIC_NAME : String(p.name || p.item_name || p.code || ''),
       item_brand: 'AKAN',
       item_category: String(p.category || p.item_category || (isRx(p) ? 'Tratamiento' : 'Cuidado Diario')),
       price: Math.round((Number(p.price) || 0) * 100) / 100,

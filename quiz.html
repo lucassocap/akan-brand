@@ -31,8 +31,9 @@
 <style>
 /* ════════════════════════════════════════════════════════
    AKAN FUNNEL 2.0 — patrón Keeps adaptado a México
-   Diagnóstico → perfil → lead → matching → pre-aprobado →
-   2 planes con cadencia → checkout con re-aseguramiento
+   Diagnóstico → perfil → lead → matching → resultado (CR-04:
+   «tu evaluación está con el médico»; sin nombres de medicamentos ni
+   anuncio previo de aprobación; el pago llega después de la revisión médica)
    ════════════════════════════════════════════════════════ */
 :root{
   --paper:#FAF6EC; --paper-deep:#F1EADA; --card:#FFFEFA; --sand:#DCCFB4;
@@ -168,7 +169,7 @@ img{max-width:100%;display:block}
 .match-item.done .dot{background:var(--jade);border-color:var(--jade)}
 .match-item.done .dot::after{content:"✓";color:#fff;font-size:12px;font-weight:700}
 
-/* resultado pre-aprobado */
+/* resultado de la evaluación (CR-04) */
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
 .cmp-cell{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
   overflow:hidden;text-align:center}
@@ -349,39 +350,47 @@ let apiOnline = false;
 fetch(API_BASE + '/akan/api/health', {signal: AbortSignal.timeout(3500)})
   .then(r=>r.json()).then(j=>{apiOnline = !!j.ok}).catch(()=>{apiOnline=false});
 
+/* CR-04 (Lucas, 18-nov): decisión A — el pago va DESPUÉS de la aprobación
+   médica. QUIZ_MODE='evaluacion': el resultado no muestra planes, precios ni
+   checkout; el lead queda con el médico y el cliente paga en Mi AKAN cuando
+   el médico indica el tratamiento (lado Odoo: CR-04 / contrato v1.8).
+   Alternativa documentada 'cobro_primero' (Fase 0 del CR): mantiene el cobro
+   actual pero con «Opción 1 / Opción 2 según indique tu médico», sin nombres
+   de medicamentos ni anuncio previo de aprobación. Cambiar aquí, no en las pantallas. */
+const QUIZ_MODE = 'evaluacion';
+const SLA_MEDICO_HORAS = 24;
+
+/* Códigos de tratamiento. Por norma (LGS 310, RLGSMP 40-44) un medicamento con
+   receta NO se anuncia: ni nombre comercial, ni molécula, ni promesa. Las
+   opciones se describen por lo que hace el servicio; el médico define el
+   tratamiento concreto y el cliente ve genérico + precio solo en Mi AKAN. */
 const PLANS = {
-  'AKAN-ESENCIAL': {name:'Plan Esencial', price:549, branch:'pelo',
-    items:['Finasteride 1mg oral diario','Consulta médica incluida','Seguimiento por chat ilimitado','Envío discreto mensual'],
-    for:'Frenar la caída desde la raíz', tags:['Más accesible','Prevención']},
-  'AKAN-COMPLETO': {name:'Plan Completo', price:849, branch:'pelo',
-    items:['Finasteride 1mg oral','Minoxidil tópico 5%','Consulta + seguimiento médico','Envío discreto mensual'],
-    for:'Frenar la caída y recuperar densidad', tags:['Más efectivo','Recuperación','Doble vía']},
-  'AKAN-KIT': {name:'Kit AKAN Total', price:1199, branch:'pelo',
-    items:['Finasteride + Minoxidil 5%','Shampoo Ketoconazol 2%','Suplemento Biotina + Zinc','Seguimiento prioritario'],
-    for:'El protocolo completo, máximo resultado', tags:['Máximo resultado','Protocolo completo']},
-  'AKAN-SILD': {name:'Plan Momento', price:449, branch:'desempeno',
-    items:['Sildenafil 50mg — 8 dosis','Actúa en 30-60 min','Consulta médica incluida','Envío discreto mensual'],
+  'AKAN-ESENCIAL': {name:'Opción 1 según indique tu médico', price:549, branch:'pelo',
+    items:['Tratamiento oral diario indicado por tu médico','Consulta médica incluida','Seguimiento por chat ilimitado','Envío discreto mensual'],
+    for:'Frenar la caída', tags:['Más accesible']},
+  'AKAN-COMPLETO': {name:'Opción 2 según indique tu médico', price:849, branch:'pelo',
+    items:['Tratamiento oral diario indicado por tu médico','Tratamiento tópico indicado por tu médico','Consulta + seguimiento médico','Envío discreto mensual'],
+    for:'Frenar la caída y recuperar densidad', tags:['Doble vía']},
+  'AKAN-KIT': {name:'Opción 2 según indique tu médico', price:1199, branch:'pelo',
+    items:['Tratamiento oral y tópico indicados por tu médico','Cuidado diario y suplemento capilar','Seguimiento prioritario'],
+    for:'Protocolo completo', tags:['Protocolo completo']},
+  'AKAN-SILD': {name:'Opción 1 según indique tu médico', price:449, branch:'desempeno',
+    items:['Tratamiento a demanda indicado por tu médico','Consulta médica incluida','Envío discreto mensual'],
     for:'Para cuando tú decidas', tags:['Más accesible','A demanda']},
-  'AKAN-TADA': {name:'Plan Diario', price:649, branch:'desempeno',
-    items:['Tadalafil 5mg — 30 días','Siempre listo, sin planear','Consulta médica incluida','Envío discreto mensual'],
-    for:'Espontaneidad total, todos los días', tags:['Más efectivo','Espontáneo']},
-  'AKAN-KITCONF': {name:'Kit Confianza', price:899, branch:'desempeno',
-    items:['Tadalafil 5mg diario','Suplemento energía y circulación','Seguimiento prioritario','Envío discreto mensual'],
-    for:'El paquete completo de desempeño', tags:['Protocolo completo','Energía']},
+  'AKAN-TADA': {name:'Opción 2 según indique tu médico', price:649, branch:'desempeno',
+    items:['Tratamiento diario indicado por tu médico','Consulta médica incluida','Envío discreto mensual'],
+    for:'Sin planear', tags:['Diario']},
+  'AKAN-KITCONF': {name:'Opción 2 según indique tu médico', price:899, branch:'desempeno',
+    items:['Tratamiento diario indicado por tu médico','Suplemento energía y circulación','Seguimiento prioritario','Envío discreto mensual'],
+    for:'El paquete completo', tags:['Protocolo completo']},
   'AKAN-CONSULTA': {name:'Consulta Médica de Valoración', price:0, branch:'ambas',
     items:['Videollamada con médico con cédula','Valoración completa y confidencial','Plan personalizado seguro','Sin costo, sin compromiso'],
     for:'Tu caso necesita valoración personalizada', tags:['Gratis','Recomendado para ti']},
-  /* OTC — compra directa sin evaluación (fallback del catálogo cuando
-     el comprador llega antes de que tienda.html resuelva el link de /shop) */
-  'AKAN-SHAMPOO': {name:'Shampoo Ketoconazol 2%', price:349, branch:'pelo', otc:true,
-    items:['Limpia el exceso de DHT del cuero cabelludo','Controla la caspa','Uso 3 veces por semana','Envío discreto en caja neutra'],
-    for:'Cuidado diario, sin receta', tags:['Sin receta','Compra directa']},
+  /* OTC — compra directa sin evaluación (solo suplementos; los tópicos
+     capilares son medicamento y pasaron a restringidos, CR-02) */
   'AKAN-SUPL': {name:'Suplemento Capilar', price:399, branch:'pelo', otc:true,
-    items:['Biotina + Zinc','El pelo nuevo nace más grueso y fuerte','1 cápsula al día','Envío discreto en caja neutra'],
-    for:'Cuidado diario, sin receta', tags:['Sin receta','Compra directa']},
-  'AKAN-MINOX': {name:'Minoxidil Tópico 5%', price:449, branch:'pelo', otc:true,
-    items:['Reactiva el folículo y la circulación','Aplicación diaria en zonas con caída','Tu primera compra incluye validación rápida del médico','Envío discreto en caja neutra'],
-    for:'Cuidado diario, sin receta*', tags:['Sin receta*','Compra directa']}
+    items:['Biotina + Zinc','Suplemento alimenticio · Este producto no es un medicamento','1 cápsula al día','Envío discreto en caja neutra'],
+    for:'Cuidado diario, sin receta', tags:['Sin receta','Compra directa']}
 };
 const CONSULTA_PRECIO = 350;
 
@@ -499,7 +508,7 @@ const FLOW = {
     ]},
 
   gate_nitratos:{type:'gate', title:'Alto — tu seguridad primero',
-    body:'Combinar sildenafil o tadalafil con nitratos puede causar una caída peligrosa de presión. No podemos venderte este tratamiento en línea — y nadie debería. Lo correcto es que un médico valore tu caso completo. La consulta es gratis y confidencial.',
+    body:'Combinar este tipo de tratamiento con nitratos puede causar una caída peligrosa de presión. No podemos venderte este tratamiento en línea — y nadie debería. Lo correcto es que un médico valore tu caso completo. La consulta es gratis y confidencial.',
     consulta:true},
   gate_consulta:{type:'gate', title:'Tu caso merece un médico en vivo',
     body:'Por lo que nos contaste, lo responsable es que un médico con cédula valore tu caso antes de recetar. Es una videollamada confidencial de 15 minutos, gratis y sin compromiso. De ahí sales con un plan seguro para ti.',
@@ -751,9 +760,10 @@ function renderLead(){
           consent_health:true,consent_health_at:S.consentAt,
           attribution:getAttribution()}),
         signal:AbortSignal.timeout(12000)});
-      const j=await r.json();if(j.ok){S.leadId=j.lead_id;akanTrack('generate_lead',{lead_source:'quiz'});}
+      const j=await r.json();if(j.ok){S.leadId=j.lead_id;if(j.profile_token)localStorage.setItem('akan_token',j.profile_token);akanTrack('generate_lead',{lead_source:'quiz'});}
     }catch(e){}
-    show(S.flags.gated?'checkout':'match');
+    /* consulta gateada → confirmación de consulta gratis; evaluación → médico */
+    show(S.flags.gated?'checkout':(QUIZ_MODE==='evaluacion'?'result':'match'));
   });
   return scr;
 }
@@ -762,7 +772,7 @@ function renderLead(){
 function renderMatch(){
   const scr=el(`<div class="screen on">
     <div class="q-overline">Un momento</div>
-    <h1 class="q-title">Armando tu tratamiento.</h1>
+    <h1 class="q-title">Preparando tu evaluación.</h1>
     <div class="match-bar"><div id="mBar"></div></div>
     <div class="match-pct" id="mPct">0%</div>
     <div class="match-list">
@@ -782,38 +792,52 @@ function renderMatch(){
     if(p>=100){
       clearInterval(iv);
       /* nunca dejar el 100% "clavado": estado de cierre + transición inmediata */
-      scr.querySelector('#mPct').textContent='¡Listo! Abriendo tu plan…';
+      scr.querySelector('#mPct').textContent='¡Listo! Abriendo tu resultado…';
       setTimeout(()=>show('result'),350);
     }
   },130);
   return scr;
 }
 
-/* ── Resultado: pre-aprobado + 2 planes con cadencia ── */
+/* ── Resultado de la evaluación (CR-04) ── */
 function renderResult(){
+  if(QUIZ_MODE==='evaluacion')return renderEvaluacion();
+  return renderOpciones();
+}
+/* Modo 'evaluacion' (decisión A): sin planes, sin precios, sin checkout. El
+   lead ya está en Odoo (/akan/api/lead) y el token en localStorage: el
+   tratamiento y su precio aparecen en Mi AKAN cuando el médico lo indica. */
+function renderEvaluacion(){
+  const first=S.lead.name?S.lead.name.split(' ')[0]:'Listo';
+  const waText=encodeURIComponent(`Hola AKAN 👋 Soy ${S.lead.name||''}. Acabo de enviar mi evaluación y quedo pendiente de la revisión del médico.`);
+  const scr=el(`<div class="screen on" style="text-align:center">
+    <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+    <div class="q-overline">Evaluación enviada</div>
+    <h1 class="q-title">${first}, tu evaluación está <span class="serif-i grad-text">con el médico.</span></h1>
+    <p class="q-sub" style="max-width:480px;margin:10px auto 0">Te respondemos en menos de ${SLA_MEDICO_HORAS} horas en Mi AKAN y por WhatsApp. Si el médico indica un tratamiento, lo ves ahí con su precio completo y pagas solo entonces. La consulta no tiene costo.</p>
+    <div class="timeline" style="text-align:left">
+      <div class="tl-item"><b>Hoy — Un médico con cédula revisa tu evaluación</b><span>Confidencial: tus respuestas solo las ve el médico.</span></div>
+      <div class="tl-item dim"><b>Te avisamos en Mi AKAN y por WhatsApp</b><span>Si procede, el médico indica tu tratamiento y ahí ves el precio antes de pagar.</span></div>
+      <div class="tl-item dim"><b>Pagas y preparamos tu caja</b><span>Caja neutra, sin marca, 24-72 h a tu puerta.</span></div>
+    </div>
+    <a class="btn btn-cta" style="margin-top:30px;max-width:380px;margin-left:auto;margin-right:auto" href="perfil.html">Entrar a Mi AKAN →</a>
+    <a class="btn btn-ghost" style="margin-top:12px;max-width:380px;margin-left:auto;margin-right:auto" href="https://wa.me/523398001614?text=${waText}">¿Dudas? Escríbenos por WhatsApp</a>
+  </div>`);
+  setProgress('done');
+  return scr;
+}
+/* Modo 'cobro_primero' (Fase 0 del CR): opciones sin nombres de medicamentos
+   ni anuncio previo de aprobación; el médico revisa antes de confirmar. */
+function renderOpciones(){
   const [recCode,altCode]=recommend();
   S.plan=recCode;
   trackPlan('view_item',recCode,'3m');
   const first=S.lead.name?S.lead.name.split(' ')[0]:'Listo';
-  const pelo=S.branch==='pelo';
-  let compare='';
-  if(pelo&&S.flags.stage){
-    const today=S.flags.stage, better=Math.max(1,today-1);
-    compare=`<div class="compare">
-      <div class="cmp-cell"><img src="assets/quiz/crown_${today}_${['','empezando','leve','moderada','avanzada'][today]}.jpg" alt="Hoy"><div class="lab">Hoy<br><span class="tag" style="background:#FBEADF;color:#9A4E2E">${S.flags.stageLabel}</span></div></div>
-      <div class="cmp-cell"><img src="assets/quiz/crown_${better}_${['','empezando','leve','moderada','avanzada'][better]}.jpg" alt="Mes 6"><div class="lab">Mes 6*<br><span class="tag" style="background:#DCEFE2;color:#1F6B40">Recuperación visible</span></div></div>
-    </div>
-    <p style="font-size:12px;color:var(--ink-soft);margin-top:-16px;margin-bottom:8px">*Resultados varían por persona, etapa y constancia.</p>`;
-  }
-  const stat=pelo
-    ?'<div class="stat-band"><b>87%</b><span>de los hombres ven resultados al mes 6 siguiendo su tratamiento</span></div>'
-    :'<div class="stat-band"><b>8/10</b><span>hombres responden al tratamiento desde la primera dosis</span></div>';
-
-  const card=(code,isRec)=>{
+  const card=(code,isRec,idx)=>{
     const p=PLANS[code];
     return `<div class="pcard ${isRec?'rec':''}" data-code="${code}">
-      <div class="tags">${isRec?'<span class="tag hot">Recomendado para ti</span>':''}${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <h3>${p.name}</h3><div class="for">${p.for}</div>
+      <div class="tags">${isRec?'<span class="tag hot">Sugerida por tu perfil</span>':''}${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <h3>Opción ${idx} según indique tu médico</h3><div class="for">${p.for}</div>
       <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul>
       <div class="cadence">
         <div class="cad sel" data-cad="3m"><span class="radio"></span>
@@ -823,17 +847,15 @@ function renderResult(){
           <span class="cl">Plan mensual<small>Mes a mes, sin compromiso</small></span>
           <span class="pr">$${fmtMx(p.price)}/mes</span></div>
       </div>
-      <button class="btn ${isRec?'btn-cta':'btn-ghost'}">Continuar al checkout →</button>
-      <div class="cancel-note">Cambia o cancela cuando quieras · El médico confirma antes de enviar</div>
+      <button class="btn ${isRec?'btn-cta':'btn-ghost'}">Continuar →</button>
+      <div class="cancel-note">El médico revisa tu caso antes de confirmar; si no procede, reembolso total</div>
     </div>`;
   };
-
   const scr=el(`<div class="screen on">
-    <div class="q-overline">Tu plan está listo</div>
-    <h1 class="q-title">${first}, estás <span class="serif-i grad-text">pre-aprobado.</span></h1>
-    <p class="q-sub">Pagas hoy y tu médico con cédula confirma tu receta el mismo día. Si no aprueba, te devolvemos todo — sin preguntas.</p>
-    ${compare}${stat}
-    <div class="plan-cards">${card(recCode,true)}${card(altCode,false)}</div>
+    <div class="q-overline">Tu evaluación está lista</div>
+    <h1 class="q-title">${first}, un médico <span class="serif-i grad-text">revisa tu caso.</span></h1>
+    <p class="q-sub">El tratamiento concreto lo define tu médico con cédula al revisar tu evaluación. Elige la opción que prefieres; si el médico no la indica, te devolvemos todo — sin preguntas.</p>
+    <div class="plan-cards">${card(recCode,true,1)}${card(altCode,false,2)}</div>
   </div>`);
   scr.querySelectorAll('.pcard').forEach(pc=>{
     pc.querySelectorAll('.cad').forEach(c=>{
@@ -870,7 +892,7 @@ function renderCheckout(){
     ?'Garantía AKAN: la consulta es 100% gratis. No te enviamos nada ni te cobramos nada — sales de la videollamada con un plan seguro para ti.'
     :isOtc
     ?'Al confirmar recibes el link de pago de tu orden (pago por transferencia bancaria). Llega en 24-72h en caja neutra, sin marca.'
-    :'Pagas hoy. Si el médico no aprueba, te devolvemos todo — sin preguntas.';
+    :'El médico revisa tu caso antes de confirmar; si no procede, reembolso total.';
   const summary=`<div class="order-summary">
     <div class="os-head"><div><div class="n">${p.name}</div>
       <div style="font-size:13px;color:var(--ink-soft)">${subLabel}</div></div>
@@ -967,7 +989,7 @@ function renderDone(result,cust){
       <div class="success-icon" style="border-color:var(--peach);background:#FBEADF"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--clay)"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
       <div class="q-overline">Orden ${result.order}</div>
       <h1 class="q-title">Te llevamos al <span class="serif-i grad-text">link de pago.</span></h1>
-      <p class="q-sub" style="max-width:460px;margin:10px auto 0">Pagas hoy. <b>Si el médico no aprueba, te devolvemos todo — sin preguntas.</b> Tu tratamiento queda apartado.</p>
+      <p class="q-sub" style="max-width:460px;margin:10px auto 0"><b>El médico revisa tu caso antes de confirmar; si no procede, reembolso total.</b></p>
       <a class="btn btn-cta" style="margin-top:28px;max-width:380px;margin-left:auto;margin-right:auto" href="${result.payment_link}">Continuar al pago →</a>
       <p style="font-size:12.5px;color:var(--ink-soft);margin-top:14px">Te redirigimos en un momento…</p>
     </div>`;
@@ -980,15 +1002,15 @@ function renderDone(result,cust){
     :(result.fallback?`Hola AKAN 👋 Soy ${cust.name}. Completé mi evaluación (${p.name}) pero el pago en línea no se pudo procesar — mi referencia es ${result.order}. ¿Me ayudan a completar mi pedido?`:`Hola AKAN 👋 Soy ${cust.name}. Completé mi evaluación y pagué mi orden ${result.order} (${p.name}). Quedo pendiente de la revisión del médico.`));
   const payPill=isConsulta
     ?'<span style="display:inline-flex;align-items:center;gap:7px;background:var(--sage);color:var(--forest);font-size:13px;font-weight:700;padding:8px 18px;border-radius:100px">● Sin costo — no hay nada que pagar</span>'
-    :(result.fallback?'<span style="display:inline-flex;align-items:center;gap:7px;background:#FFF2D9;color:#9A6B1F;font-size:13px;font-weight:700;padding:8px 18px;border-radius:100px">● Sin cargos todavía — te contactamos para completar tu pedido</span>':'<span style="display:inline-flex;align-items:center;gap:7px;background:var(--sage);color:var(--forest);font-size:13px;font-weight:700;padding:8px 18px;border-radius:100px">● Pagado · tu médico revisa hoy</span>');
+    :(result.fallback?'<span style="display:inline-flex;align-items:center;gap:7px;background:#FFF2D9;color:#9A6B1F;font-size:13px;font-weight:700;padding:8px 18px;border-radius:100px">● Sin cargos todavía — te contactamos para completar tu pedido</span>':'<span style="display:inline-flex;align-items:center;gap:7px;background:var(--sage);color:var(--forest);font-size:13px;font-weight:700;padding:8px 18px;border-radius:100px">● Recibido · tu médico revisa hoy</span>');
   const timeline=isConsulta
     ?`<div class="tl-item"><b>Hoy — Te escribimos por WhatsApp</b><span>Para coordinar el día y la hora de tu videollamada con el médico.</span></div>
       <div class="tl-item dim"><b>Videollamada de valoración (15 min)</b><span>Confidencial. El médico revisa tu caso completo, con calma.</span></div>
       <div class="tl-item dim"><b>Sales con un plan seguro para ti</b><span>Sin costo y sin compromiso. Nada se envía ni se cobra sin tu ok.</span></div>`
     :(result.fallback?`<div class="tl-item"><b>Hoy — Recibimos tu evaluación (no se hizo ningún cargo)</b><span>Hubo un detalle técnico al conectar con el pago. Tu evaluación quedó guardada en este navegador.</span></div>
       <div class="tl-item dim"><b>Te escribimos por WhatsApp para completar tu pedido</b><span>O tócanos tú con el botón de abajo — 1 minuto y listo.</span></div>
-      <div class="tl-item dim"><b>Médico → caja neutra → tu puerta</b><span>Todo igual de confidencial. Si el médico no aprueba, no pagas nada.</span></div>`:`<div class="tl-item"><b>Hoy — Pagado ✓ Tu médico revisa tu evaluación</b><span>Un médico con cédula valora tu caso hoy mismo. Si no aprueba, te devolvemos todo — sin preguntas.</span></div>
-      <div class="tl-item dim"><b>Aprobado → preparamos tu caja</b><span>En cuanto el médico aprueba, tu paquete se arma en caja neutra.</span></div>
+      <div class="tl-item dim"><b>Médico → caja neutra → tu puerta</b><span>Todo igual de confidencial. Si el médico no lo indica, no pagas nada.</span></div>`:`<div class="tl-item"><b>Hoy — Recibido ✓ Tu médico revisa tu evaluación</b><span>Un médico con cédula valora tu caso hoy mismo. Si no procede, te devolvemos todo — sin preguntas.</span></div>
+      <div class="tl-item dim"><b>Si el médico lo indica → preparamos tu caja</b><span>En cuanto el médico lo indica, tu paquete se arma en caja neutra.</span></div>
       <div class="tl-item dim"><b>24-72h — En tu puerta</b><span>Caja neutra, sin marca. Confidencial de inicio a fin.</span></div>`);
   screens.innerHTML=`<div class="screen on" style="text-align:center">
     <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
@@ -1049,8 +1071,11 @@ try{
   if(a.cid){localStorage.setItem('akan_attr',JSON.stringify(a));S.attr=a;}
   else{const saved=localStorage.getItem('akan_attr');if(saved){try{S.attr=JSON.parse(saved);}catch(e){}}}
 }catch(e){}
-if(params.get('plan')&&PLANS[params.get('plan')]){
-  S.plan=params.get('plan');
+/* CR-02/04: ?plan= solo abre checkout para OTC o la consulta; un código de
+   medicamento no se compra por link directo (va a la evaluación). */
+const dl=params.get('plan');
+if(dl&&PLANS[dl]&&(PLANS[dl].otc||dl==='AKAN-CONSULTA')){
+  S.plan=dl;
   S.branch=PLANS[S.plan].branch==='desempeno'?'desempeno':'pelo';
   /* OTC = compra única: nunca cadencia 3m */
   S.cadence=PLANS[S.plan].otc?'monthly':(params.get('cad')==='monthly'?'monthly':'3m');

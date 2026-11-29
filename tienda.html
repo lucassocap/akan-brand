@@ -133,6 +133,17 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;padding:1
 .prod .btn{margin-top:14px}
 .prod .price-note{font-size:14px;font-weight:600;color:var(--forest);margin-top:4px;line-height:1.45}
 .prod .micro{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:8px}
+/* CR-02: medicamentos restringidos — tarjeta en gris, no comprable, sin nombre
+   ni precio. Solo se atenúa la zona de imagen; la etiqueta y el CTA mantienen
+   contraste AA. */
+.prod.rx-locked{cursor:default}
+.prod.rx-locked:hover{transform:none;box-shadow:none}
+.prod.rx-locked:hover .ph img{transform:none}
+.prod.rx-locked .ph{opacity:.55;filter:grayscale(1);background:linear-gradient(150deg,var(--paper-deep),var(--sand))}
+.prod.rx-locked .ph .lock{position:absolute;inset:0;display:grid;place-items:center}
+.prod.rx-locked .ph .lock svg{width:44px;height:44px;stroke:var(--forest)}
+.badge.locked{background:var(--sand);color:var(--ink)}
+.prod.rx-locked .for{color:var(--ink)}
 
 .how-band{background:var(--sage);border-top:1px solid var(--mint);border-bottom:1px solid var(--mint)}
 .how-band .wrap{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;padding:22px 24px;
@@ -300,116 +311,6 @@ section,header,.how-band{position:relative;z-index:2}
      "position": 1,
      "item": {
       "@type": "Product",
-      "@id": "https://soyakan.com/tienda.html#akan-minox",
-      "name": "Minoxidil Tópico 5%",
-      "sku": "AKAN-MINOX",
-      "brand": {
-       "@type": "Brand",
-       "name": "AKAN"
-      },
-      "category": "Cuidado del cabello",
-      "description": "Solución tópica al 5% con gotero. Reactiva los folículos y estimula el crecimiento. 60 ml (1 mes).",
-      "image": "https://soyakan.com/assets/photography/product/akan_p_minox.jpg",
-      "offers": {
-       "@type": "Offer",
-       "url": "https://soyakan.com/tienda.html#cuidado",
-       "priceCurrency": "MXN",
-       "price": "449.00",
-       "availability": "https://schema.org/InStock",
-       "itemCondition": "https://schema.org/NewCondition",
-       "seller": {
-        "@id": "https://soyakan.com/#org"
-       },
-       "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-         "@type": "MonetaryAmount",
-         "value": "0",
-         "currency": "MXN"
-        },
-        "shippingDestination": {
-         "@type": "DefinedRegion",
-         "addressCountry": "MX"
-        },
-        "deliveryTime": {
-         "@type": "ShippingDeliveryTime",
-         "handlingTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 0,
-          "maxValue": 1,
-          "unitCode": "DAY"
-         },
-         "transitTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 1,
-          "maxValue": 3,
-          "unitCode": "DAY"
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 2,
-     "item": {
-      "@type": "Product",
-      "@id": "https://soyakan.com/tienda.html#akan-shampoo",
-      "name": "Shampoo Ketoconazol 2%",
-      "sku": "AKAN-SHAMPOO",
-      "brand": {
-       "@type": "Brand",
-       "name": "AKAN"
-      },
-      "category": "Cuidado del cabello",
-      "description": "Shampoo anticaspa y coadyuvante contra la caída. Ketoconazol al 2%, uso 2-3 veces por semana. 200 ml.",
-      "image": "https://soyakan.com/assets/photography/product/akan_p_shampoo.jpg",
-      "offers": {
-       "@type": "Offer",
-       "url": "https://soyakan.com/tienda.html#cuidado",
-       "priceCurrency": "MXN",
-       "price": "349.00",
-       "availability": "https://schema.org/InStock",
-       "itemCondition": "https://schema.org/NewCondition",
-       "seller": {
-        "@id": "https://soyakan.com/#org"
-       },
-       "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": {
-         "@type": "MonetaryAmount",
-         "value": "0",
-         "currency": "MXN"
-        },
-        "shippingDestination": {
-         "@type": "DefinedRegion",
-         "addressCountry": "MX"
-        },
-        "deliveryTime": {
-         "@type": "ShippingDeliveryTime",
-         "handlingTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 0,
-          "maxValue": 1,
-          "unitCode": "DAY"
-         },
-         "transitTime": {
-          "@type": "QuantitativeValue",
-          "minValue": 1,
-          "maxValue": 3,
-          "unitCode": "DAY"
-         }
-        }
-       }
-      }
-     }
-    },
-    {
-     "@type": "ListItem",
-     "position": 3,
-     "item": {
-      "@type": "Product",
       "@id": "https://soyakan.com/tienda.html#akan-supl",
       "name": "Suplemento Capilar (Biotina + Zinc)",
       "sku": "AKAN-SUPL",
@@ -551,6 +452,8 @@ section,header,.how-band{position:relative;z-index:2}
     <div class="sec-head"><h2>Cuidado diario <span class="serif-i grad-text">— sin receta</span></h2>
       <div class="note">Compra directa · Sin evaluación</div></div>
     <div class="grid" id="grid-otc"><div class="grid-skeleton">Cargando productos…</div></div>
+    <!-- CR-02: tópicos con receta (medicamentos) en gris, no comprables -->
+    <div class="grid" id="grid-cuidado-rx" style="margin-top:28px"></div>
   </div>
 </section>
 <!-- CABELLO (Rx) -->
@@ -605,10 +508,18 @@ const mx = n => '$'+Number(n).toLocaleString('es-MX',{maximumFractionDigits:0});
 /* Fotos premium por-producto (Leonardo, estética Verde Vivo). Mismas que
    viven en Odoo product.image — web y Odoo muestran la misma imagen. */
 const ART = {
-  'AKAN-SHAMPOO':{img:'assets/photography/product/akan_p_shampoo.jpg'},
-  'AKAN-SUPL':{img:'assets/photography/product/akan_p_supl.jpg'},
-  'AKAN-MINOX':{img:'assets/photography/product/akan_p_minox.jpg'}
+  'AKAN-SUPL':{img:'assets/photography/product/akan_p_supl.jpg'}
 };
+/* CR-01/02 (18-nov): medicamentos RESTRINGIDOS — con receta (Rx) y también los
+   de libre venta que son medicamento (tópicos capilares). No se
+   anuncian: sin nombre, sin precio, sin imagen de producto, sin compra. La API
+   v1.8 manda `visibility`/`label`/`purchasable`; hasta entonces decide el
+   `is_rx` que ya existe + esta lista por código. */
+const RESTRICTED_CODES = new Set(['AKAN-MINOX','AKAN-SHAMPOO','AKAN-DUTA',
+  'AKAN-ESENCIAL','AKAN-COMPLETO','AKAN-KIT','AKAN-SILD','AKAN-TADA','AKAN-KITCONF']);
+const isRestricted = p => !!(p && (p.is_rx || p.visibility==='restringido' || p.purchasable===false
+  || RESTRICTED_CODES.has(String(p.code||'').toUpperCase())));
+const LEYENDA_SUPL = 'Suplemento alimenticio · Este producto no es un medicamento';
 /* Rx (COFEPRIS): los medicamentos con receta NO se publicitan por nombre ni
    precio. Cada área muestra una sola tarjeta genérica de consulta; el plan
    concreto y su precio aparecen solo dentro de la evaluación. */
@@ -621,21 +532,37 @@ const CONSULTA = {
 /* GROUP = colocación curada de los códigos conocidos. Un producto NUEVO en
    Odoo que no esté acá NO desaparece: cae a la grilla por is_rx/category del
    API (OTC → otc; Rx → desempeño si su categoría lo dice, si no cabello). */
-const GROUP = {'AKAN-SHAMPOO':'otc','AKAN-SUPL':'otc','AKAN-MINOX':'otc','AKAN-ESENCIAL':'cabello','AKAN-COMPLETO':'cabello','AKAN-KIT':'cabello','AKAN-SILD':'desempeno','AKAN-TADA':'desempeno','AKAN-KITCONF':'desempeno'};
+const GROUP = {'AKAN-SUPL':'otc','AKAN-SHAMPOO':'cuidado-restringido','AKAN-MINOX':'cuidado-restringido','AKAN-ESENCIAL':'cabello','AKAN-COMPLETO':'cabello','AKAN-KIT':'cabello','AKAN-SILD':'desempeno','AKAN-TADA':'desempeno','AKAN-KITCONF':'desempeno'};
 function groupOf(x){
   if(GROUP[x.code])return GROUP[x.code];
-  if(!x.is_rx)return 'otc';
-  return /desem|sexual|ed\b/i.test(String(x.category||''))?'desempeno':'cabello';
+  if(!isRestricted(x))return 'otc';
+  if(/desem|sexual|ed\b/i.test(String(x.category||'')))return 'desempeno';
+  return x.is_rx?'cabello':'cuidado-restringido';
 }
 function cardOTC(p){
+  /* defensa: un restringido jamás se pinta como comprable, venga como venga */
+  if(isRestricted(p))return cardLocked(p);
   const art=ART[p.code]||{}, img=p.image_url||art.img||'', out=p.in_stock===false;
   return '<div class="prod"><div class="ph"><span class="badge otc">Sin receta</span>'+
     '<img src="'+esc(img)+'" alt="'+esc(p.name)+'" loading="lazy" width="800" height="600"></div><div class="body">'+
     '<h3>'+esc(p.name)+'</h3><div class="for">'+esc(p.description)+'</div>'+
+    '<div class="micro" style="text-align:left;margin:0">'+LEYENDA_SUPL+'</div>'+
     '<div class="price">'+mx(p.price)+'</div>'+
     (out?'<button class="btn btn-ghost" disabled>Agotado</button>'
         :'<button class="btn btn-green otc-add" data-code="'+esc(p.code)+'" data-name="'+esc(p.name)+'" data-price="'+p.price+'" data-img="'+esc(img)+'" data-desc="'+esc(p.description)+'">Agregar al carrito →</button>')+
     '<div class="micro">Compra directa · Envío gratis en caja neutra</div></div></div>';
+}
+/* CR-02: tarjeta de medicamento restringido. Nada del producto se pinta:
+   ni nombre, ni precio, ni descripción, ni imagen, ni botón de compra. */
+function cardLocked(p){
+  const label=esc(p.label||'Con receta médica');
+  return '<div class="prod rx-locked" aria-disabled="true" data-nosnippet data-visibility="restringido">'+
+    '<div class="ph"><span class="badge locked">'+label+'</span>'+
+    '<div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div></div>'+
+    '<div class="body"><h3>Tratamiento tópico con receta</h3>'+
+    '<div class="for">Se habilita después de tu consulta médica. Tu médico lo indica solo si procede y entonces ves su precio.</div>'+
+    '<a class="btn btn-cta" href="quiz.html?branch=pelo" data-item="AKAN-CONSULTA" data-area="cabello">Hacer mi consulta →</a>'+
+    '<div class="micro">Medicamento · No se vende sin valoración médica</div></div></div>';
 }
 function cardConsulta(area){
   const c=CONSULTA[area];
@@ -661,9 +588,12 @@ function loadCatalog(){
          espejo exacto del filtro de itza-brand (que solo toma ITZA-). */
       items=items.filter(x=>!String(x.code||'').toUpperCase().startsWith('ITZA-'));
       if(!items.length)throw new Error('vacio');
-      const g={otc:[],cabello:[],desempeno:[]};
+      const g={otc:[],cabello:[],desempeno:[],'cuidado-restringido':[]};
       items.forEach(x=>{g[groupOf(x)].push(x);});
-      fillGrid('grid-otc',g.otc,cardOTC);
+      /* tres niveles: público (comprable) · restringido (gris) · oculto (no llega) */
+      fillGrid('grid-otc',g.otc.filter(x=>!isRestricted(x)),cardOTC);
+      const rxGrid=document.getElementById('grid-cuidado-rx');
+      if(rxGrid)rxGrid.innerHTML=g['cuidado-restringido'].map(cardLocked).join('');
       bindAdd();
       trackList(g);
     }).catch(()=>{
@@ -683,7 +613,7 @@ function bindAdd(){
   document.querySelectorAll('.otc-add').forEach(btn=>{
     if(btn._b)return; btn._b=1;
     btn.addEventListener('click',()=>{
-      AkanCart.add({code:btn.dataset.code,name:btn.dataset.name,price:Number(btn.dataset.price),image_url:btn.dataset.img,description:btn.dataset.desc,category:'Cuidado Diario'},1);
+      if(AkanCart.add({code:btn.dataset.code,name:btn.dataset.name,price:Number(btn.dataset.price),image_url:btn.dataset.img,description:btn.dataset.desc,category:'Cuidado Diario'},1)===false)return;
       showToast(btn.dataset.name);
       const it=CAT[btn.dataset.code]||AkanAnalytics.item({code:btn.dataset.code,name:btn.dataset.name,price:Number(btn.dataset.price),category:'Cuidado Diario',is_rx:false});
       akanTrack('add_to_cart',{currency:'MXN',value:it.price,items:[{...it,quantity:1}]});
@@ -697,7 +627,7 @@ const CAT={};
 /* lo que se ve: OTC por SKU + la consulta genérica por área (Rx ⇒ «Plan AKAN» en ads) */
 function trackList(g){
   const items=[];
-  g.otc.forEach(x=>{
+  g.otc.filter(x=>!isRestricted(x)).forEach(x=>{
     const it=AkanAnalytics.item({code:x.code,name:x.name,price:x.price,category:x.category,is_rx:x.is_rx},
       {item_list_id:'tienda_otc',item_list_name:'Tienda · Cuidado diario',index:items.length});
     CAT[x.code]=it;items.push(it);

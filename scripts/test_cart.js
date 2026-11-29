@@ -1,0 +1,14 @@
+const store={}; global.localStorage={getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}};
+global.window={addEventListener(){},dispatchEvent(){}}; global.CustomEvent=function(){};
+const fs=require('fs'); eval(fs.readFileSync(process.argv[2],'utf8'));
+const C=window.AkanCart; let fails=0; const t=(n,c)=>{console.log((c?'ok  ':'FAIL')+' '+n); if(!c)fails++};
+t('SUPL se agrega', C.add({code:'AKAN-SUPL',name:'Suplemento',price:399},1)===true && C.count()===1);
+t('MINOX rechazado', C.add({code:'AKAN-MINOX',name:'x',price:449},1)===false && C.count()===1);
+t('SHAMPOO rechazado (minúsculas)', C.add({code:'akan-shampoo',price:349},1)===false);
+t('is_rx rechazado', C.add({code:'AKAN-ZZZ',is_rx:true,price:1},1)===false);
+t('visibility restringido rechazado', C.add({code:'AKAN-YYY',visibility:'restringido',price:1},1)===false);
+t('purchasable:false rechazado', C.add({code:'AKAN-WWW',purchasable:false,price:1},1)===false);
+store.akan_cart=JSON.stringify([{code:'AKAN-MINOX',qty:2,price:449},{code:'AKAN-SUPL',qty:1,price:399}]);
+t('purga de restringidos guardados', C.read().length===1 && C.read()[0].code==='AKAN-SUPL');
+t('checkoutItems solo SUPL', JSON.stringify(C.checkoutItems())==='[{"plan_code":"AKAN-SUPL","qty":1}]');
+process.exit(fails?1:0);
