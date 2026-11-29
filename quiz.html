@@ -276,7 +276,7 @@ img{max-width:100%;display:block}
    "@type": "Organization",
    "@id": "https://soyakan.com/#org",
    "name": "AKAN",
-   "legalName": "AKAN Salud Masculina S.A. de C.V.",
+   "legalName": "VITRUVIAN, S.A.S.",
    "url": "https://soyakan.com/",
    "logo": {
     "@type": "ImageObject",
@@ -700,9 +700,9 @@ function renderLead(){
   /* si vienes del gate de seguridad NO se vende nada: el copy es de consulta */
   const gated=!!S.flags.gated;
   const scr=el(`<div class="screen on">
-    <div class="q-overline">${gated?'Último paso para tu consulta':'Último paso antes de tu plan'}</div>
-    <h1 class="q-title">${gated?'¿A nombre de quién agendamos tu consulta?':'¿A nombre de quién lo preparamos?'}</h1>
-    <p class="q-sub">${gated?'Tu médico te contacta para coordinar la videollamada. Gratis, confidencial y sin compromiso — no es una compra.':'Tu plan personalizado queda listo en segundos.'}</p>
+    <div class="q-overline">${gated?'Último paso para tu consulta':(QUIZ_MODE==='evaluacion'?'Último paso':'Último paso antes de tu plan')}</div>
+    <h1 class="q-title">${gated?'¿A nombre de quién agendamos tu consulta?':(QUIZ_MODE==='evaluacion'?'¿A nombre de quién va tu evaluación?':'¿A nombre de quién lo preparamos?')}</h1>
+    <p class="q-sub">${gated?'Tu médico te contacta para coordinar la videollamada. Gratis, confidencial y sin compromiso — no es una compra.':(QUIZ_MODE==='evaluacion'?'Tu evaluación llega a un médico con cédula. La consulta no tiene costo.':'Tu plan personalizado queda listo en segundos.')}</p>
     <form class="form" novalidate>
       <div class="field"><label>Nombre completo</label><input name="name" autocomplete="name" placeholder="Carlos Mendoza"></div>
       <div class="f-row">
@@ -723,7 +723,7 @@ function renderLead(){
         <span><b>Confidencial de verdad:</b> tus respuestas solo las ve tu médico. Ni la farmacia, ni nadie más, tiene acceso.</span>
       </div>
       <label class="consent"><input type="checkbox" name="consent_health" value="1"><span>Doy mi <b>consentimiento expreso</b> para que AKAN trate mis datos de salud (mis respuestas) para que un médico con cédula valore mi caso, conforme al <a href="legal.html#datos-sensibles" target="_blank" rel="noopener">aviso de privacidad</a>. La farmacia solo recibe qué enviar y a dónde.</span></label>
-      <button class="btn btn-cta" type="submit">${gated?'Agendar mi consulta gratis →':'Ver mi plan →'}</button>
+      <button class="btn btn-cta" type="submit">${gated?'Agendar mi consulta gratis →':(QUIZ_MODE==='evaluacion'?'Enviar a mi médico →':'Ver mi plan →')}</button>
     </form>
   </div>`);
   AkanForm.enhance(scr.querySelector('form'));
@@ -848,13 +848,13 @@ function renderOpciones(){
           <span class="pr">$${fmtMx(p.price)}/mes</span></div>
       </div>
       <button class="btn ${isRec?'btn-cta':'btn-ghost'}">Continuar →</button>
-      <div class="cancel-note">El médico revisa tu caso antes de confirmar; si no procede, reembolso total</div>
+      <div class="cancel-note">El médico revisa tu caso antes de confirmar; el tratamiento solo se envía si lo indica</div>
     </div>`;
   };
   const scr=el(`<div class="screen on">
     <div class="q-overline">Tu evaluación está lista</div>
     <h1 class="q-title">${first}, un médico <span class="serif-i grad-text">revisa tu caso.</span></h1>
-    <p class="q-sub">El tratamiento concreto lo define tu médico con cédula al revisar tu evaluación. Elige la opción que prefieres; si el médico no la indica, te devolvemos todo — sin preguntas.</p>
+    <p class="q-sub">El tratamiento concreto lo define tu médico con cédula al revisar tu evaluación. Elige la opción que prefieres; solo se envía si el médico la indica.</p>
     <div class="plan-cards">${card(recCode,true,1)}${card(altCode,false,2)}</div>
   </div>`);
   scr.querySelectorAll('.pcard').forEach(pc=>{
@@ -892,7 +892,7 @@ function renderCheckout(){
     ?'Garantía AKAN: la consulta es 100% gratis. No te enviamos nada ni te cobramos nada — sales de la videollamada con un plan seguro para ti.'
     :isOtc
     ?'Al confirmar recibes el link de pago de tu orden (pago por transferencia bancaria). Llega en 24-72h en caja neutra, sin marca.'
-    :'El médico revisa tu caso antes de confirmar; si no procede, reembolso total.';
+    :'El médico revisa tu caso antes de confirmar; el tratamiento solo se envía si lo indica.';
   const summary=`<div class="order-summary">
     <div class="os-head"><div><div class="n">${p.name}</div>
       <div style="font-size:13px;color:var(--ink-soft)">${subLabel}</div></div>
@@ -989,7 +989,7 @@ function renderDone(result,cust){
       <div class="success-icon" style="border-color:var(--peach);background:#FBEADF"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--clay)"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
       <div class="q-overline">Orden ${result.order}</div>
       <h1 class="q-title">Te llevamos al <span class="serif-i grad-text">link de pago.</span></h1>
-      <p class="q-sub" style="max-width:460px;margin:10px auto 0"><b>El médico revisa tu caso antes de confirmar; si no procede, reembolso total.</b></p>
+      <p class="q-sub" style="max-width:460px;margin:10px auto 0"><b>El médico revisa tu caso antes de confirmar; el tratamiento solo se envía si lo indica.</b></p>
       <a class="btn btn-cta" style="margin-top:28px;max-width:380px;margin-left:auto;margin-right:auto" href="${result.payment_link}">Continuar al pago →</a>
       <p style="font-size:12.5px;color:var(--ink-soft);margin-top:14px">Te redirigimos en un momento…</p>
     </div>`;
@@ -1009,7 +1009,7 @@ function renderDone(result,cust){
       <div class="tl-item dim"><b>Sales con un plan seguro para ti</b><span>Sin costo y sin compromiso. Nada se envía ni se cobra sin tu ok.</span></div>`
     :(result.fallback?`<div class="tl-item"><b>Hoy — Recibimos tu evaluación (no se hizo ningún cargo)</b><span>Hubo un detalle técnico al conectar con el pago. Tu evaluación quedó guardada en este navegador.</span></div>
       <div class="tl-item dim"><b>Te escribimos por WhatsApp para completar tu pedido</b><span>O tócanos tú con el botón de abajo — 1 minuto y listo.</span></div>
-      <div class="tl-item dim"><b>Médico → caja neutra → tu puerta</b><span>Todo igual de confidencial. Si el médico no lo indica, no pagas nada.</span></div>`:`<div class="tl-item"><b>Hoy — Recibido ✓ Tu médico revisa tu evaluación</b><span>Un médico con cédula valora tu caso hoy mismo. Si no procede, te devolvemos todo — sin preguntas.</span></div>
+      <div class="tl-item dim"><b>Médico → caja neutra → tu puerta</b><span>Todo igual de confidencial. Si el médico no lo indica, no pagas nada.</span></div>`:`<div class="tl-item"><b>Hoy — Recibido ✓ Tu médico revisa tu evaluación</b><span>Un médico con cédula valora tu caso. El tratamiento solo se envía si lo indica.</span></div>
       <div class="tl-item dim"><b>Si el médico lo indica → preparamos tu caja</b><span>En cuanto el médico lo indica, tu paquete se arma en caja neutra.</span></div>
       <div class="tl-item dim"><b>24-72h — En tu puerta</b><span>Caja neutra, sin marca. Confidencial de inicio a fin.</span></div>`);
   screens.innerHTML=`<div class="screen on" style="text-align:center">

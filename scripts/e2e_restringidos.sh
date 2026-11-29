@@ -33,4 +33,5 @@ PY
 done
 node "$ROOT/scripts/test_cart.js" "$ROOT/assets/cart.js" >/dev/null && echo "ok cart.js rechaza restringidos"
 python3 "$ROOT/scripts/audit_moleculas.py"
+python3 "$ROOT/scripts/audit_claims.py"
 python3 "$ROOT/scripts/gen_feed.py" --fixture "$ROOT/scripts/fixtures/products_sample.json" --check

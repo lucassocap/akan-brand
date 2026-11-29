@@ -59,7 +59,7 @@
       </div>
     </div>
     <div class="afbottom">
-      <span>© 2026 AKAN Salud Masculina S.A. de C.V. · Confidencial. Sin filas. A tu puerta.</span>
+      <span>© 2026 VITRUVIAN, S.A.S. · Confidencial. Sin filas. A tu puerta.</span>
       <span>Este sitio no sustituye la consulta médica presencial.</span>
     </div>
   </div>`;

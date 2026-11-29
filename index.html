@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* reveals solo si hay JS + IntersectionObserver y sin reduced-motion; si no, todo visible */(function(d){try{if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/noanim/.test(location.search)){d.classList.add("js-anim");document.addEventListener("DOMContentLoaded",function(){if(!window.__akanReveal)d.classList.remove("js-anim")})}}catch(e){}})(document.documentElement)</script>
 <title>AKAN — Tratamiento Médico para Caída de Cabello | México</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -135,18 +136,20 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;
 .pulse{animation:ctaPulse 3.2s ease-in-out infinite}
 
 /* ── Reveals ── */
-.rv,.rv-l,.rv-r,.rv-s{opacity:0;transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}
-.rv{transform:translateY(44px)}
-.rv-l{transform:translateX(-56px)}
-.rv-r{transform:translateX(56px)}
-.rv-s{transform:scale(.9)}
-.rv.in,.rv-l.in,.rv-r.in,.rv-s.in{opacity:1;transform:none}
-.stagger>*{opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.stagger.in>*{opacity:1;transform:none}
+/* contenido visible por defecto; el estado oculto solo existe con html.js-anim (ver <head>) */
+.js-anim .rv,.js-anim .rv-l,.js-anim .rv-r,.js-anim .rv-s{opacity:0;transition:opacity .85s var(--ease),transform .85s var(--ease),filter .85s var(--ease)}
+.js-anim .rv{transform:translateY(44px)}
+.js-anim .rv-l{transform:translateX(-56px)}
+.js-anim .rv-r{transform:translateX(56px)}
+.js-anim .rv-s{transform:scale(.9)}
+.js-anim .rv.in,.js-anim .rv-l.in,.js-anim .rv-r.in,.js-anim .rv-s.in{opacity:1;transform:none}
+.js-anim .stagger>*{opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js-anim .stagger.in>*{opacity:1;transform:none}
 .stagger.in>*:nth-child(1){transition-delay:.05s}.stagger.in>*:nth-child(2){transition-delay:.15s}
 .stagger.in>*:nth-child(3){transition-delay:.25s}.stagger.in>*:nth-child(4){transition-delay:.35s}
 .stagger.in>*:nth-child(5){transition-delay:.45s}.stagger.in>*:nth-child(6){transition-delay:.55s}
-.word{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(22px);
+.word{display:inline-block}
+.js-anim .word{opacity:0;filter:blur(8px);transform:translateY(22px);
   transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
 .in .word{opacity:1;filter:blur(0);transform:none}
 @media(prefers-reduced-motion:reduce){
@@ -355,8 +358,9 @@ html.noanim .fol-dht circle{opacity:.9}
 .t-body h4{font-size:19px;font-weight:700;margin-bottom:8px}
 .t-body p{color:rgba(250,246,236,.72);font-size:15.5px;margin-bottom:16px}
 .t-bar{height:9px;background:rgba(250,246,236,.18);border-radius:6px;overflow:hidden}
-.t-fill{height:100%;width:0;border-radius:6px;transition:width 1.3s var(--ease) .2s}
-.in .t-fill{width:var(--w)}
+.t-fill{height:100%;width:var(--w);border-radius:6px}
+.js-anim .t-fill{width:0;transition:width 1.3s var(--ease) .2s}
+.js-anim .in .t-fill{width:var(--w)}
 .t-fill.f1{background:linear-gradient(90deg,#E07B4C,#F2C9A8)}
 .t-fill.f2{background:linear-gradient(90deg,#C9A876,#EBD9B4)}
 .t-fill.f3{background:linear-gradient(90deg,#6FB890,#CFE7D6)}
@@ -529,8 +533,8 @@ footer ul a:hover{color:var(--paper)}
 .fol-cap{font-family:var(--font-d);font-style:italic;font-weight:600;font-size:19px;color:var(--forest);
   margin-top:8px;transition:opacity .4s}
 .scrolly-steps{display:flex;flex-direction:column;gap:8vh;padding:6vh 0 10vh}
-.sc-step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;max-width:420px;
-  opacity:.45;transition:opacity .5s var(--ease)}
+.sc-step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;max-width:420px}
+.js-anim .sc-step{opacity:.45;transition:opacity .5s var(--ease)}
 .sc-step.live{opacity:1}
 .sc-num{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:10px}
 .sc-step h3{font-family:var(--font-d);font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em;margin-bottom:12px}
@@ -709,7 +713,7 @@ footer ul a:hover{color:var(--paper)}
    "@type": "Organization",
    "@id": "https://soyakan.com/#org",
    "name": "AKAN",
-   "legalName": "AKAN Salud Masculina S.A. de C.V.",
+   "legalName": "VITRUVIAN, S.A.S.",
    "url": "https://soyakan.com/",
    "logo": {
     "@type": "ImageObject",
@@ -945,10 +949,10 @@ footer ul a:hover{color:var(--paper)}
 <!-- ═══ STATS ═══ -->
 <section class="stats" data-nav="dark">
   <div class="wrap stats-grid stagger">
-    <div><div class="stat-n"><span data-count="10000">0</span><sup>+</sup></div><div class="stat-l">hombres ya empezaron</div></div>
-    <div><div class="stat-n"><span data-count="72">0</span><sup>h</sup></div><div class="stat-l">máximo de entrega a todo México</div></div>
-    <div><div class="stat-n"><span data-count="2">0</span><sup>min</sup></div><div class="stat-l">dura la evaluación</div></div>
-    <div><div class="stat-n"><span data-count="100">0</span><sup>%</sup></div><div class="stat-l">caja neutra, sin marca</div></div>
+    <div><div class="stat-n">Cédula</div><div class="stat-l">médicos con cédula profesional vigente</div></div>
+    <div><div class="stat-n"><span data-count="72">72</span><sup>h</sup></div><div class="stat-l">máximo de entrega a todo México</div></div>
+    <div><div class="stat-n"><span data-count="2">2</span><sup>min</sup></div><div class="stat-l">dura la evaluación</div></div>
+    <div><div class="stat-n"><span data-count="100">100</span><sup>%</sup></div><div class="stat-l">caja neutra, sin marca</div></div>
   </div>
 </section>
 
@@ -956,10 +960,10 @@ footer ul a:hover{color:var(--paper)}
 <div class="cred-marquee"><div class="cred-track">
   <span>Médicos con cédula profesional vigente</span><i>◆</i><span>Entrega 24-72h a todo México</span><i>◆</i>
   <span>Caja neutra sin marca</span><i>◆</i><span>Datos cifrados y confidenciales</span><i>◆</i>
-  <span>+10,000 evaluaciones realizadas</span><i>◆</i><span>Cancela cuando quieras</span><i>◆</i>
+  <span>Evaluación en línea, sin filas</span><i>◆</i><span>Cancela cuando quieras</span><i>◆</i>
   <span>Médicos con cédula profesional vigente</span><i>◆</i><span>Entrega 24-72h a todo México</span><i>◆</i>
   <span>Caja neutra sin marca</span><i>◆</i><span>Datos cifrados y confidenciales</span><i>◆</i>
-  <span>+10,000 evaluaciones realizadas</span><i>◆</i><span>Cancela cuando quieras</span><i>◆</i>
+  <span>Evaluación en línea, sin filas</span><i>◆</i><span>Cancela cuando quieras</span><i>◆</i>
 </div></div>
 
 <!-- ═══ LA VERDAD ═══ -->
@@ -1069,32 +1073,32 @@ footer ul a:hover{color:var(--paper)}
       <div class="overline">Empieza por aquí</div>
       <h2 class="display" style="font-size:clamp(34px,4.6vw,64px)">¿Por dónde <span class="serif-i grad-text">empezamos?</span></h2>
       <p class="lead" style="color:var(--ink-soft);margin-top:22px">Cada caso se trata distinto.
-        Elige el tuyo y te decimos exactamente qué plan te toca.</p>
+        Elige el tuyo y un médico con cédula revisa tu caso.</p>
     </div>
     <div class="quiz-cards stagger">
       <a class="quiz-card" href="quiz.html?branch=pelo">
         <div class="glyph">C</div>
         <h3>Corona</h3>
         <p>Se te empieza a ver el cuero cabelludo en la parte de arriba, atrás.</p>
-        <div class="arrow">Ver mi plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="arrow">Empezar evaluación <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
       <a class="quiz-card" href="quiz.html?branch=pelo">
         <div class="glyph">E</div>
         <h3>Entradas</h3>
         <p>La línea del cabello retrocede en las esquinas de la frente.</p>
-        <div class="arrow">Ver mi plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="arrow">Empezar evaluación <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
       <a class="quiz-card" href="quiz.html?branch=pelo">
         <div class="glyph">G</div>
         <h3>General</h3>
         <p>Lo notas más delgado y débil en toda la cabeza, sin un punto claro.</p>
-        <div class="arrow">Ver mi plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="arrow">Empezar evaluación <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
       <a class="quiz-card qc-warm" href="quiz.html?branch=desempeno">
         <div class="glyph">D</div>
         <h3>Desempeño</h3>
         <p>Erección, rendimiento, seguridad en la cama. Confidencial.</p>
-        <div class="arrow">Ver mi plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="arrow">Empezar evaluación <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       </a>
     </div>
   </div>
@@ -1331,7 +1335,7 @@ footer ul a:hover{color:var(--paper)}
         <p><b>Médico mexicano con cédula.</b> Tu evaluación la revisa un médico real y tu receta se emite bajo la NOM-024 — con folio verificable, no un algoritmo que te vende.</p>
       </div>
       <div class="testi">
-        <p><b>Si el médico no aprueba, te devolvemos todo.</b> Sin preguntas y sin letra chica. El tratamiento solo se despacha con receta aprobada.</p>
+        <p><b>Si el médico no te indica tratamiento, no pagas nada.</b> La consulta no tiene costo y el tratamiento solo se despacha con receta aprobada.</p>
       </div>
       <div class="testi">
         <p><b>Caja neutra, sin marca.</b> Nadie —ni el repartidor— sabe qué pediste. Confidencial desde el quiz hasta tu puerta.</p>
@@ -1398,26 +1402,30 @@ footer ul a:hover{color:var(--paper)}
 <script src="assets/cart.js"></script>
 <script>
 if(location.search.includes('noanim'))document.documentElement.classList.add('noanim');
-AkanCart.mountBadge(document.getElementById('cartSlot'));
-/* ── Reveals ── */
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-      e.target.querySelectorAll('[data-count]').forEach(countUp);
-    }
-  });
-},{threshold:.16});
-document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s,.stagger,.timeline')
-  .forEach(el=>io.observe(el));
-
-window.addEventListener('load',()=>{
+try{AkanCart.mountBadge(document.getElementById('cartSlot'))}catch(e){}
+/* ── Reveals (mejora progresiva: sin html.js-anim todo ya es visible) ── */
+const animOn=document.documentElement.classList.contains('js-anim');
+if(animOn){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      /* entra al viewport, o ya quedó arriba (scroll rápido / salto a un ancla) */
+      if(e.isIntersecting||e.boundingClientRect.top<0){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+      }
+    });
+  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s,.stagger,.timeline')
+    .forEach(el=>io.observe(el));
+  window.__akanReveal=true;
+}
+(function(){
   document.querySelectorAll('.in-init').forEach(el=>el.classList.add('in'));
-  const h=document.getElementById('heroH');
+  const h=document.getElementById('heroH');if(!h)return;
   h.querySelectorAll('.word').forEach((w,i)=>{w.style.transitionDelay=(.12+i*.09)+'s'});
-  h.classList.add('in');
-});
+  requestAnimationFrame(()=>h.classList.add('in'));
+})();
 
 /* ── CountUp ── */
 function countUp(el){

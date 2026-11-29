@@ -393,7 +393,24 @@
     '#akan-consent h2{font-size:19px}#akan-consent p{font-size:14px}' +
     '#akan-consent .akc-actions .akc-btn{flex:1 1 calc(50% - 5px);padding:12px 10px}' +
     '#akan-consent .akc-spacer{display:none}#akan-consent .akc-link{order:3;width:100%;text-align:center;padding:6px}' +
-    '#akan-consent .akc-actions .akc-btn[data-akc="save"]{order:3;flex-basis:100%}}';
+    '#akan-consent .akc-actions .akc-btn[data-akc="save"]{order:3;flex-basis:100%}}' +
+    /* modo compacto (primera vista): barra inferior delgada que no tapa el hero; «Configurar» abre la vista completa */
+    '#akan-consent .akc-card{position:relative}' +
+    '#akan-consent .akc-card.akc-compact{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:960px;padding:12px 18px;border-radius:16px}' +
+    '#akan-consent .akc-compact .akc-over{display:none}' +
+    '#akan-consent .akc-compact h2{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '#akan-consent .akc-compact p{flex:1 1 320px;font-size:13.5px;line-height:1.45}' +
+    '#akan-consent .akc-compact .akc-actions{margin-top:0;flex:0 1 auto;gap:8px;flex-wrap:nowrap}' +
+    '#akan-consent .akc-compact .akc-btn{min-height:42px;padding:8px 18px;font-size:14px}' +
+    '#akan-consent .akc-compact .akc-link{min-height:42px;padding:8px 4px;font-size:13.5px}' +
+    '#akan-consent .akc-compact .akc-spacer{display:none}' +
+    '@media(max-width:560px){#akan-consent .akc-card.akc-compact{padding:10px 12px 10px;border-radius:14px;gap:6px}' +
+    '#akan-consent .akc-compact p{flex-basis:100%;font-size:12.5px;line-height:1.4}' +
+    '#akan-consent .akc-compact .akc-actions{flex:1 1 100%}' +
+    '#akan-consent .akc-compact .akc-actions .akc-btn{flex:1 1 0;padding:8px 8px;min-height:42px}' +
+    '#akan-consent .akc-compact .akc-link{order:0;width:auto;flex:0 0 auto;padding:8px 2px}}' +
+    /* si la barra fija «Comenzar evaluación» (.mcta) está visible, el aviso se apila encima y no la tapa */
+    'body:has(.mcta.show) #akan-consent{bottom:84px}';
 
   var banner = null;
   function sw(id, label, desc, checked, disabled) {
@@ -408,6 +425,7 @@
     b.setAttribute('data-akc', on ? 'save' : 'config');
     b.textContent = on ? 'Guardar preferencias' : 'Configurar';
     b.className = on ? 'akc-btn akc-ghost' : 'akc-link';
+    banner.querySelector('.akc-card').classList.toggle('akc-compact', !on);
   }
   function buildBanner() {
     if (banner) return banner;
