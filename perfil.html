@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- pwa:inicio -->
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#1F3D2E">
+  <meta name="theme-color" content="#0B0D0E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="AKAN">
@@ -22,19 +22,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://odoo-production-3a20.up.railway.app" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FAF6EC; --paper-deep:#F1EADA; --card:#FFFEFA; --sand:#DCCFB4;
-  --sage:#E7F0E6; --mint:#CFE7D6;
-  --forest:#1F3D2E; --emerald:#2E6B4D; --jade:#3E8E68;
-  --ink:#1B1812; --ink-soft:#57503F;
-  --clay:#C5623E; --copper:#E07B4C; --gold:#C9A876; --peach:#F2C9A8;
-  --grad-cta:linear-gradient(135deg,#C5623E 0%,#E07B4C 100%);
-  --grad-text:linear-gradient(110deg,#1F3D2E 0%,#3E8E68 55%,#C9A876 110%);
-  --line:rgba(27,24,18,.12); --glass:rgba(250,246,236,.6);
+  --paper:#F3F5F6; --paper-deep:#E9ECEE; --card:#FFFFFF; --sand:#C3CACE;
+  --sage:#E8F8EF; --mint:#C9F5DD;
+  --forest:#0B0D0E; --emerald:#0E9F5C; --jade:#0E9F5C;
+  --ink:#0B0D0E; --ink-soft:#5B6469;
+  --clay:#0E8F52; --copper:#3BE38E; --gold:#3BE38E; --peach:#3BE38E;
+  --grad-cta:linear-gradient(135deg,#0E8F52 0%,#3BE38E 100%);
+  --grad-text:linear-gradient(110deg,#0B0D0E 0%,#0E9F5C 55%,#3BE38E 110%);
+  --line:rgba(11,13,14,.12); --glass:rgba(243,245,246,.6);
   --r-md:18px; --r-lg:26px; --r-pill:100px;
-  --font-d:'Fraunces',serif; --font-b:'Hanken Grotesk',sans-serif;
+  --font-d:'Inter Tight',sans-serif; --font-b:'Inter Tight',sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -61,7 +61,7 @@ nav .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;
 .akan-cart-btn:hover{border-color:var(--jade)}
 .akan-cart-btn svg{width:19px;height:19px;stroke:var(--ink)}
 .akan-cart-count{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:100px;
-  background:var(--grad-cta);color:#FFF7EC;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  background:var(--grad-cta);color:#062114;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .akan-cart-count[hidden]{display:none}
 .logo small{font-family:var(--font-b);font-weight:600;font-size:10.5px;letter-spacing:.16em;
   color:var(--clay);display:block;margin-top:-2px;text-transform:uppercase}
@@ -80,8 +80,8 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   font-size:16px;padding:15px 32px;border-radius:var(--r-pill);border:none;cursor:pointer;
   transition:all .3s var(--ease);-webkit-tap-highlight-color:transparent}
 .btn:hover{transform:translateY(-2px)}
-.btn-cta{background:var(--grad-cta);color:#FFF7EC;box-shadow:0 10px 28px rgba(197,98,62,.32)}
-.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(27,24,18,.25)}
+.btn-cta{background:var(--grad-cta);color:#062114;box-shadow:0 10px 28px rgba(14,159,92,.32)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(11,13,14,.25)}
 .btn-green{background:var(--forest);color:var(--paper)}
 
 /* status hero */
@@ -94,7 +94,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   padding:8px 16px;border-radius:var(--r-pill)}
 .st-pill.warn{background:#F7E8B8;color:#7A5B17}
 .st-pill.ok{background:var(--sage);color:var(--forest)}
-.st-pill.go{background:var(--grad-cta);color:#FFF7EC}
+.st-pill.go{background:var(--grad-cta);color:#062114}
 
 /* timeline horizontal del tratamiento */
 .tl{display:flex;margin:34px 0 8px;position:relative}
@@ -106,9 +106,9 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   display:flex;align-items:center;justify-content:center;font-size:15px;border:3px solid var(--paper);
   transition:all .5s var(--ease)}
 .tl-step.done .dot{background:var(--jade);color:#fff}
-.tl-step.now .dot{background:var(--grad-cta);color:#fff;box-shadow:0 0 0 6px rgba(197,98,62,.18);
+.tl-step.now .dot{background:var(--grad-cta);color:#fff;box-shadow:0 0 0 6px rgba(14,159,92,.18);
   animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(197,98,62,.16)}50%{box-shadow:0 0 0 10px rgba(197,98,62,.07)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px rgba(14,159,92,.16)}50%{box-shadow:0 0 0 10px rgba(14,159,92,.07)}}
 .tl-step b{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .tl-step.done b,.tl-step.now b{color:var(--ink)}
 .st-msg{background:var(--sage);border:1px solid var(--mint);border-radius:var(--r-md);
@@ -124,7 +124,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   gap:18px;flex-wrap:wrap;align-items:center}
 .sub-card .t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--peach)}
 .sub-card .v{font-family:var(--font-d);font-weight:700;font-size:21px;margin-top:4px}
-.sub-card small{display:block;font-size:13px;color:rgba(250,246,236,.7);margin-top:2px}
+.sub-card small{display:block;font-size:13px;color:rgba(243,245,246,.7);margin-top:2px}
 
 /* ── secciones Amazon (Mis pedidos, despachos, suscripción) ── */
 .sec-block{margin-top:34px}
@@ -145,7 +145,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   padding:6px 14px;border-radius:var(--r-pill)}
 .oc-status.warn{background:#F7E8B8;color:#7A5B17}
 .oc-status.ok{background:var(--sage);color:var(--forest)}
-.oc-status.go{background:var(--grad-cta);color:#FFF7EC}
+.oc-status.go{background:var(--grad-cta);color:#062114}
 .oc-status.neutral{background:var(--card);color:var(--ink-soft);border:1px solid var(--line)}
 .oc-body{padding:18px 20px}
 .oc-line{display:flex;gap:14px;align-items:center;padding:8px 0}
@@ -158,7 +158,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   padding:9px 18px;border-radius:var(--r-pill);border:1.5px solid var(--line);background:var(--paper);
   cursor:pointer;font-family:var(--font-b);transition:all .25s var(--ease)}
 .oc-btn:hover{border-color:var(--jade)}
-.oc-btn.pay{background:var(--grad-cta);color:#FFF7EC;border:none}
+.oc-btn.pay{background:var(--grad-cta);color:#062114;border:none}
 .oc-btn svg{width:15px;height:15px}
 .oc-detail{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
 .oc-detail.open{max-height:600px;padding:0 20px 18px}
@@ -195,7 +195,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
   background:var(--paper)}
 .bubble{max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.45;
   white-space:pre-wrap;word-break:break-word}
-.bubble.cliente{align-self:flex-end;background:var(--grad-cta);color:#FFF7EC;border-bottom-right-radius:6px}
+.bubble.cliente{align-self:flex-end;background:var(--grad-cta);color:#062114;border-bottom-right-radius:6px}
 .bubble.akan{align-self:flex-start;background:var(--card);border:1px solid var(--line);
   border-bottom-left-radius:6px}
 .bubble .meta{display:block;font-size:11px;opacity:.7;margin-top:5px}
@@ -241,6 +241,7 @@ h1{font-family:var(--font-d);font-weight:700;letter-spacing:-.025em;line-height:
 .stage{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.s-float,.s-sway{animation:none}}
 </style>
+<link rel="stylesheet" href="assets/theme.css">
 <script>
 /* v1.9: enlace durable perfil.html#c=CODIGO. Se lee y se borra de la URL
    ANTES de cargar la analítica: el código nunca llega a GA4, Pixel, Clarity,

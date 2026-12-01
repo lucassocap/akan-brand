@@ -23,6 +23,7 @@ fotos sin rostro identificable (manos, ambiente, encuadre recortado).
 | `cdmx-condesa-skyline.webp` | index · parallax; brand · fotografía | [-RJpWgOOhRM](https://unsplash.com/photos/-RJpWgOOhRM) | María Fuentes ([@mariaferfum](https://unsplash.com/@mariaferfum)) |
 | `caja-kraft-discreta.webp` | index · bento «Caja neutra» | [P-bPTRD54uo](https://unsplash.com/photos/P-bPTRD54uo) | Fiona Murray-deGraaff ([@fionamurrayphoto](https://unsplash.com/@fionamurrayphoto)) |
 | `ritual-manos-crema.webp` | index · bento ritual; brand · fotografía | [dFBhXJHKNeo](https://unsplash.com/photos/dFBhXJHKNeo) | Nataliya Melnychuk ([@natinati](https://unsplash.com/@natinati)) |
+| `alt-sillon-condesa.webp` | index · tarjeta «Salud capilar» (diseño A, aprobado 30-11) | [iSzbNH1HRms](https://unsplash.com/photos/iSzbNH1HRms) | Carlos Aranda ([@carlosaranda](https://unsplash.com/@carlosaranda)) · Condesa, CDMX |
 
 Sección «Tu equipo médico»: sin fotos de stock de médicos (batas/estetoscopios contradicen el manual
 —«sin batas»— y una cara de stock bajo «Médicos de verdad» sería engañosa). Usa las ilustraciones
