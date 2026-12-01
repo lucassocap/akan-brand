@@ -1,0 +1,30 @@
+AKAN — Kit de marca v2.0 (diseño A «Discreto premium», elegido el 30-nov-2026)
+==========================================================================================
+
+Contenido
+  logos/      wordmark y monograma — SVG, PDF y EPS vectoriales + PNG transparente 4000 y 1000 px
+  fuentes/    Inter Tight y JetBrains Mono (SIL Open Font License 1.1, uso comercial libre)
+  AKAN-manual-de-marca-v2.0.pdf  el manual imprimible
+  Manual vivo: https://soyakan.com/brand.html
+
+Qué archivo usar
+  .svg   web, apps, pantallas
+  .pdf   imprenta digital, documentos, presentaciones
+  .eps   imprenta tradicional, serigrafía, rotulación (RGB; convertir a CMYK/Pantone en el RIP)
+  .png   redes, correo, Office; 4000 px para impresión grande, 1000 px para pantalla
+
+Color
+  Grafito       #0B0D0E   fondo principal, texto
+  Verde vivo    #3BE38E   acento y botones (texto encima: #062114)
+  Verde texto   #0B7A46   enlaces y acentos sobre fondo claro
+  Niebla        #F3F5F6   fondo claro
+  Blanco        #F1F4F5   texto sobre grafito
+
+Reglas rápidas
+  - Área de protección: la altura de la A del wordmark, alrededor de todo el logo.
+  - Tamaño mínimo: wordmark 64 px / 18 mm de ancho; monograma 24 px / 8 mm.
+  - No deformar, no rotar, no contornear, no poner sombras ni degradados.
+  - Verde vivo nunca como texto sobre fondo claro (no se lee): usar Verde texto.
+  - La caja de envío va SIN marca por fuera. El logo solo va por dentro.
+  - Nada de nombres, fotos o precios de medicamentos de receta en piezas públicas;
+    sin testimonios, sin antes y después, sin promesas de resultado (COFEPRIS).

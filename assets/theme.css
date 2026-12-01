@@ -8,7 +8,7 @@
 :root{
   /* tokens A */
   --a-graphite:#0B0D0E; --a-graphite-2:#14181A; --a-line-dark:#2B3236;
-  --a-green:#3BE38E; --a-green-ink:#062114; --a-green-deep:#0E9F5C; --a-green-text:#0E8F52;
+  --a-green:#3BE38E; --a-green-ink:#062114; --a-green-deep:#0E9F5C; --a-green-text:#0B7A46;
   --a-bg:#F3F5F6; --a-surface:#FFFFFF; --a-muted:#5B6469; --a-line:#D9DEE1; --a-ink-light:#F1F4F5;
   --a-font:'Inter Tight',system-ui,-apple-system,sans-serif; --a-mono:'JetBrains Mono',ui-monospace,monospace;
 
@@ -17,7 +17,7 @@
   --sage:#E8F8EF; --mint:#C9F5DD;
   --forest:#0B0D0E; --emerald:#14181A; --jade:#0E9F5C; --jade-soft:#3BE38E;
   --ink:#0B0D0E; --ink-soft:#5B6469;
-  --clay:#0E8F52; --copper:#3BE38E; --gold:#3BE38E; --peach:#3BE38E;
+  --clay:#0B7A46; --copper:#3BE38E; --gold:#3BE38E; --peach:#3BE38E;
   --grad-cta:#3BE38E;
   --grad-text:linear-gradient(90deg,#0E9F5C,#0E9F5C);
   --grad-text-warm:linear-gradient(90deg,#0E9F5C,#0E9F5C);
