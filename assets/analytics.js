@@ -353,39 +353,39 @@
   /* ── 9. Banner de consentimiento (propio, accesible, móvil) ── */
   var BANNER_CSS = '' +
     '#akan-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:0 12px calc(12px + env(safe-area-inset-bottom));' +
-    'font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;color:#1B1812;pointer-events:none}' +
+    'font-family:"Inter Tight",system-ui,-apple-system,sans-serif;color:#0B0D0E;pointer-events:none}' +
     '#akan-consent[hidden]{display:none}' +
-    '#akan-consent .akc-card{pointer-events:auto;max-width:720px;margin:0 auto;background:#FFFEFA;border:1px solid rgba(27,24,18,.12);' +
-    'border-radius:22px;box-shadow:0 18px 50px rgba(31,61,46,.22);padding:22px 22px 18px;max-height:calc(100svh - 24px);overflow:auto;' +
+    '#akan-consent .akc-card{pointer-events:auto;max-width:720px;margin:0 auto;background:#FFFFFF;border:1px solid rgba(11,13,14,.12);' +
+    'border-radius:22px;box-shadow:0 18px 50px rgba(11,13,14,.22);padding:22px 22px 18px;max-height:calc(100svh - 24px);overflow:auto;' +
     'animation:akcIn .45s cubic-bezier(.16,1,.3,1)}' +
     '@keyframes akcIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}' +
     '@media(prefers-reduced-motion:reduce){#akan-consent .akc-card{animation:none}}' +
-    '#akan-consent .akc-over{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#2E6B4D;margin:0 0 6px}' +
-    '#akan-consent h2{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;color:#1F3D2E;outline:none}' +
-    '#akan-consent p{font-size:14.5px;line-height:1.55;color:#57503F;margin:0}' +
-    '#akan-consent a{color:#1F3D2E;text-decoration:underline;text-underline-offset:3px;font-weight:600}' +
+    '#akan-consent .akc-over{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#0E9F5C;margin:0 0 6px}' +
+    '#akan-consent h2{font-family:"Inter Tight",system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;color:#0B0D0E;outline:none}' +
+    '#akan-consent p{font-size:14.5px;line-height:1.55;color:#5B6469;margin:0}' +
+    '#akan-consent a{color:#0B0D0E;text-decoration:underline;text-underline-offset:3px;font-weight:600}' +
     '#akan-consent .akc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}' +
     '#akan-consent .akc-btn{font:inherit;font-weight:700;font-size:15px;border-radius:100px;padding:12px 22px;cursor:pointer;' +
-    'min-height:46px;border:1.5px solid #1F3D2E;transition:background .2s}' +
-    '#akan-consent .akc-btn:focus-visible,#akan-consent .akc-link:focus-visible,#akan-consent input:focus-visible+.akc-sw,#akan-consent a:focus-visible{outline:3px solid #C5623E;outline-offset:2px}' +
-    '#akan-consent .akc-ghost{background:transparent;color:#1F3D2E}' +
-    '#akan-consent .akc-ghost:hover{background:#E7F0E6}' +
-    '#akan-consent .akc-solid{background:#1F3D2E;color:#FAF6EC}' +
-    '#akan-consent .akc-solid:hover{background:#2E6B4D}' +
-    '#akan-consent .akc-link{background:none;border:none;color:#1F3D2E;text-decoration:underline;text-underline-offset:3px;' +
+    'min-height:46px;border:1.5px solid #0B0D0E;transition:background .2s}' +
+    '#akan-consent .akc-btn:focus-visible,#akan-consent .akc-link:focus-visible,#akan-consent input:focus-visible+.akc-sw,#akan-consent a:focus-visible{outline:3px solid #0B7A46;outline-offset:2px}' +
+    '#akan-consent .akc-ghost{background:transparent;color:#0B0D0E}' +
+    '#akan-consent .akc-ghost:hover{background:#E8F8EF}' +
+    '#akan-consent .akc-solid{background:#0B0D0E;color:#F3F5F6}' +
+    '#akan-consent .akc-solid:hover{background:#0E9F5C}' +
+    '#akan-consent .akc-link{background:none;border:none;color:#0B0D0E;text-decoration:underline;text-underline-offset:3px;' +
     'font:inherit;font-weight:600;font-size:14.5px;padding:10px 4px;cursor:pointer;min-height:44px}' +
     '#akan-consent .akc-spacer{flex:1}' +
     '#akan-consent .akc-prefs{margin-top:14px;display:grid;gap:10px}' +
     '#akan-consent .akc-prefs[hidden]{display:none}' +
-    '#akan-consent .akc-row{position:relative;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;background:#FAF6EC;' +
-    'border:1px solid rgba(27,24,18,.1);border-radius:16px;padding:13px 15px;cursor:pointer}' +
-    '#akan-consent .akc-row b{display:block;font-size:15px;color:#1B1812;margin-bottom:2px}' +
-    '#akan-consent .akc-row small{display:block;font-size:13px;line-height:1.45;color:#57503F}' +
+    '#akan-consent .akc-row{position:relative;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;background:#F3F5F6;' +
+    'border:1px solid rgba(11,13,14,.1);border-radius:16px;padding:13px 15px;cursor:pointer}' +
+    '#akan-consent .akc-row b{display:block;font-size:15px;color:#0B0D0E;margin-bottom:2px}' +
+    '#akan-consent .akc-row small{display:block;font-size:13px;line-height:1.45;color:#5B6469}' +
     '#akan-consent .akc-row input{position:absolute;opacity:0;width:1px;height:1px}' +
-    '#akan-consent .akc-sw{flex-shrink:0;width:46px;height:28px;border-radius:100px;background:#B9AC90;position:relative;transition:background .2s;margin-top:2px}' +
-    '#akan-consent .akc-sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFEFA;' +
+    '#akan-consent .akc-sw{flex-shrink:0;width:46px;height:28px;border-radius:100px;background:#C3CACE;position:relative;transition:background .2s;margin-top:2px}' +
+    '#akan-consent .akc-sw:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;' +
     'box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}' +
-    '#akan-consent input:checked+.akc-sw{background:#2E6B4D}' +
+    '#akan-consent input:checked+.akc-sw{background:#0E9F5C}' +
     '#akan-consent input:checked+.akc-sw:after{transform:translateX(18px)}' +
     '#akan-consent input:disabled+.akc-sw{opacity:.55}' +
     '@media(max-width:560px){#akan-consent{padding:0 8px calc(8px + env(safe-area-inset-bottom))}' +

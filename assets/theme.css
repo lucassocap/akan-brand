@@ -1,0 +1,73 @@
+/* ════════════════════════════════════════════════════════════
+   AKAN · Diseño A «Discreto premium» — elegido el 30-nov-2026
+   Grafito + verde vivo, Inter Tight + JetBrains Mono.
+   Se carga DESPUÉS del <style> de cada página: remapea los tokens
+   heredados («Verde Vivo») y ajusta los componentes compartidos.
+   Fuente de verdad del sistema: brand.html (manual de marca).
+   ════════════════════════════════════════════════════════════ */
+:root{
+  /* tokens A */
+  --a-graphite:#0B0D0E; --a-graphite-2:#14181A; --a-line-dark:#2B3236;
+  --a-green:#3BE38E; --a-green-ink:#062114; --a-green-deep:#0E9F5C; --a-green-text:#0B7A46;
+  --a-bg:#F3F5F6; --a-surface:#FFFFFF; --a-muted:#5B6469; --a-line:#D9DEE1; --a-ink-light:#F1F4F5;
+  --a-font:'Inter Tight',system-ui,-apple-system,sans-serif; --a-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  /* tokens heredados → A */
+  --paper:#F3F5F6; --paper-deep:#E9ECEE; --card:#FFFFFF; --sand:#C3CACE;
+  --sage:#E8F8EF; --mint:#C9F5DD;
+  --forest:#0B0D0E; --emerald:#14181A; --jade:#0E9F5C; --jade-soft:#3BE38E;
+  --ink:#0B0D0E; --ink-soft:#5B6469;
+  --clay:#0B7A46; --copper:#3BE38E; --gold:#3BE38E; --peach:#3BE38E;
+  --grad-cta:#3BE38E;
+  --grad-text:linear-gradient(90deg,#0E9F5C,#0E9F5C);
+  --grad-text-warm:linear-gradient(90deg,#0E9F5C,#0E9F5C);
+  --grad-green:linear-gradient(150deg,#0B0D0E 0%,#14181A 100%);
+  --line:#D9DEE1; --line-green:rgba(59,227,142,.18);
+  --glass:rgba(243,245,246,.82);
+  --r-sm:8px; --r-md:10px; --r-lg:12px; --r-pill:8px;
+  --font-d:'Inter Tight',system-ui,sans-serif; --font-b:'Inter Tight',system-ui,sans-serif;
+}
+body{font-family:var(--a-font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.display,.mega{font-family:var(--a-font);letter-spacing:-.03em}
+h1,h2,.display,.mega{font-weight:700}
+
+/* acentos: sin itálica serif ni degradados — verde liso */
+.serif-i{font-family:inherit!important;font-style:normal!important;font-weight:inherit}
+.grad-text,.grad-text-warm{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;
+  -webkit-text-fill-color:currentColor!important;color:var(--a-green-deep)!important}
+[data-nav="dark"] .grad-text,[data-nav="dark"] .grad-text-warm,.dark .grad-text,.dark .grad-text-warm{color:var(--a-green)!important}
+
+/* micro-etiquetas: sin mayúsculas espaciadas */
+.overline{letter-spacing:0!important;text-transform:none!important;font-size:14px!important;font-weight:600!important;color:var(--a-green-text)}
+
+/* botones */
+.btn{border-radius:8px}
+.btn-cta,.btn.btn-cta{background:var(--a-green)!important;color:var(--a-green-ink)!important;box-shadow:none!important;border:0}
+.btn-cta:hover{background:#5BEBA3!important;box-shadow:none!important}
+.btn-cta:focus-visible,.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--a-green);outline-offset:2px}
+.btn-ghost{border-radius:8px}
+.pulse{animation:none!important}
+
+/* números y datos en mono */
+.stat-n,.step-num,.k,.price,.pt-akan,.mono{font-family:var(--a-mono)}
+
+/* formularios */
+input,select,textarea{font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--a-green-deep)!important;box-shadow:0 0 0 3px rgba(59,227,142,.25)!important}
+
+/* decoración heredada que no va con A */
+.sprite,.blob,.blob2,.blob3,.rise,.pill-float{display:none!important}
+
+/* logo: el wordmark AKAN (assets/brand/akan-wordmark.svg) en lugar del texto */
+a.logo{font-size:0!important;letter-spacing:0!important;display:inline-flex;align-items:center;color:var(--a-graphite)}
+a.logo::before{content:"";display:block;width:62px;height:22px;background:currentColor;
+  -webkit-mask:url(/assets/brand/akan-wordmark.svg) left center/contain no-repeat;mask:url(/assets/brand/akan-wordmark.svg) left center/contain no-repeat}
+a.logo small{display:inline-block!important;font-size:13px!important;font-weight:600;margin-left:10px;letter-spacing:0!important;text-transform:none!important;opacity:.7}
+header.nav a.logo::before{display:none} /* el inicio ya trae el SVG en línea */
+header.nav a.logo{font-size:inherit!important;color:#F1F4F5}
+
+/* micro-etiquetas heredadas: sin mayúsculas espaciadas (regla del manual) */
+.oc-status,.ship-row .st,.field label,.tl-step b,.st-pill,.badge,.conf-chip,.q-overline,.oc-head .meta div .l,.sub-card .t{
+  text-transform:none!important;letter-spacing:0!important}
+.badge,.st-pill,.conf-chip{border-radius:6px!important}
+@media(max-width:600px){a.logo small{display:none!important}}

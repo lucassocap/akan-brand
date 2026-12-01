@@ -9,14 +9,14 @@
    ════════════════════════════════════════════════════════════════════ */
 (function (w, d) {
   'use strict';
-  var css = '.field-msg{color:#A1401F;font-size:13.5px;font-weight:600;margin-top:6px;line-height:1.35}' +
-    '.field select.err{border-color:#C5623E;background:#FDF1EA}' +
+  var css = '.field-msg{color:#B42318;font-size:13.5px;font-weight:600;margin-top:6px;line-height:1.35}' +
+    '.field select.err{border-color:#0B7A46;background:#FDECEC}' +
     '.field input:focus,.field select:focus{box-shadow:0 0 0 3px rgba(62,142,104,.28)}' +
-    '.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#3F3A2E;' +
-    'background:#FFFEFA;border:1.5px solid rgba(27,24,18,.14);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}' +
-    '.consent input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:#2E6B4D;cursor:pointer}' +
-    '.consent a{text-decoration:underline;font-weight:700;color:#1F3D2E}' +
-    '.consent.err{border-color:#C5623E;background:#FDF1EA}';
+    '.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2B3236;' +
+    'background:#FFFFFF;border:1.5px solid rgba(11,13,14,.14);border-radius:14px;padding:14px 16px;cursor:pointer;min-height:44px}' +
+    '.consent input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:#0E9F5C;cursor:pointer}' +
+    '.consent a{text-decoration:underline;font-weight:700;color:#0B0D0E}' +
+    '.consent.err{border-color:#0B7A46;background:#FDECEC}';
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
 
   function digits(v) { return String(v || '').replace(/\D/g, ''); }

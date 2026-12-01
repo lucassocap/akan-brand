@@ -1,0 +1,280 @@
+{
+  "version": "v2.0",
+  "kit": {
+    "path": "/assets/brand/descargas/AKAN-kit-de-marca.zip",
+    "size": "5.2 MB"
+  },
+  "manual": {
+    "path": "/assets/brand/AKAN-manual-de-marca-v2.pdf",
+    "size": "3.7 MB"
+  },
+  "leeme": {
+    "path": "/assets/brand/descargas/LEEME.txt",
+    "size": "2 KB"
+  },
+  "logos": [
+    {
+      "slug": "wordmark",
+      "title": "Wordmark",
+      "description": "AKAN con su A de remate largo. Firma principal: web, empaque, anuncios.",
+      "variants": [
+        {
+          "slug": "grafito",
+          "label": "Grafito",
+          "bg": "light",
+          "preview": "/assets/brand/descargas/logos/akan-wordmark-grafito.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-grafito.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-grafito.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-grafito.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-grafito-4000px.png",
+              "size": "142 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-grafito-1000px.png",
+              "size": "30 KB"
+            }
+          ]
+        },
+        {
+          "slug": "blanco",
+          "label": "Blanco",
+          "bg": "dark",
+          "preview": "/assets/brand/descargas/logos/akan-wordmark-blanco.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-blanco.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-blanco.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-blanco.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-blanco-4000px.png",
+              "size": "144 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-blanco-1000px.png",
+              "size": "30 KB"
+            }
+          ]
+        },
+        {
+          "slug": "verde",
+          "label": "Verde vivo",
+          "bg": "dark",
+          "preview": "/assets/brand/descargas/logos/akan-wordmark-verde.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-verde.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-verde.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-verde.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-verde-4000px.png",
+              "size": "151 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-wordmark-verde-1000px.png",
+              "size": "31 KB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "monograma",
+      "title": "Monograma",
+      "description": "La A sola. Avatares, favicon, sello, caja sin marca (solo por dentro).",
+      "variants": [
+        {
+          "slug": "verde-sobre-grafito",
+          "label": "Verde sobre grafito",
+          "bg": "light",
+          "preview": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito-4000px.png",
+              "size": "129 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-verde-sobre-grafito-1000px.png",
+              "size": "23 KB"
+            }
+          ]
+        },
+        {
+          "slug": "grafito-sobre-verde",
+          "label": "Grafito sobre verde",
+          "bg": "light",
+          "preview": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde-4000px.png",
+              "size": "129 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-sobre-verde-1000px.png",
+              "size": "23 KB"
+            }
+          ]
+        },
+        {
+          "slug": "grafito",
+          "label": "Grafito, sin fondo",
+          "bg": "light",
+          "preview": "/assets/brand/descargas/logos/akan-monograma-grafito.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-4000px.png",
+              "size": "170 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-grafito-1000px.png",
+              "size": "30 KB"
+            }
+          ]
+        },
+        {
+          "slug": "blanco",
+          "label": "Blanco, sin fondo",
+          "bg": "dark",
+          "preview": "/assets/brand/descargas/logos/akan-monograma-blanco.svg",
+          "files": [
+            {
+              "format": "SVG",
+              "path": "/assets/brand/descargas/logos/akan-monograma-blanco.svg",
+              "size": "6 KB"
+            },
+            {
+              "format": "PDF",
+              "path": "/assets/brand/descargas/logos/akan-monograma-blanco.pdf",
+              "size": "4 KB"
+            },
+            {
+              "format": "EPS",
+              "path": "/assets/brand/descargas/logos/akan-monograma-blanco.eps",
+              "size": "12 KB"
+            },
+            {
+              "format": "PNG 4000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-blanco-4000px.png",
+              "size": "171 KB"
+            },
+            {
+              "format": "PNG 1000",
+              "path": "/assets/brand/descargas/logos/akan-monograma-blanco-1000px.png",
+              "size": "31 KB"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "slug": "Inter-Tight",
+      "name": "Inter Tight",
+      "role": "display y texto",
+      "license": "SIL Open Font License 1.1",
+      "path": "/assets/brand/descargas/fuentes/AKAN-fuente-Inter-Tight.zip",
+      "size": "618 KB"
+    },
+    {
+      "slug": "JetBrains-Mono",
+      "name": "JetBrains Mono",
+      "role": "datos y cifras",
+      "license": "SIL Open Font License 1.1",
+      "path": "/assets/brand/descargas/fuentes/AKAN-fuente-JetBrains-Mono.zip",
+      "size": "186 KB"
+    }
+  ]
+}
