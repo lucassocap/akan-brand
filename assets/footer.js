@@ -62,6 +62,7 @@
     <div class="afreg">Servicio de orientación médica a distancia. El tratamiento, si procede, lo decide el médico con cédula profesional vigente; los medicamentos se surten solo con receta. Consulte a su médico.</div>
     <div class="afbottom">
       <span>© 2026 VITRUVIAN, S.A.S. · Confidencial. Sin filas. A tu puerta.</span>
+      <span>Un servicio de <a href="https://vitruvianlive.com">Vitruvian</a> · <a href="https://vitruvianlive.com/informacion-sanitaria.html">Información sanitaria</a></span>
       <span>Este sitio no sustituye la consulta médica presencial.</span>
     </div>
   </div>`;
